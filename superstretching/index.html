@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подарочный сертификат — Студия растяжки Superstretching | Йошкар-Ола</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Airy Sculptural Pilates & Soft Orchid Luxury for Superstretching */
+    :root {
+      --bg: #F7F4FA;
+      --card: #FFFFFF;
+      --deep: #241935;
+      --orchid: #8B5CF6;
+      --orchid-soft: #EDE7FD;
+      --ink: #221A2E;
+      --muted: #6C627D;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #E9E2F2;
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      box-shadow: 0 20px 60px rgba(36, 25, 53, 0.14);
+      padding-bottom: 108px;
+    }
+    .hero {
+      padding: 28px 20px 20px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.14), transparent 50%),
+        radial-gradient(circle at 85% 25%, rgba(236, 72, 153, 0.1), transparent 45%),
+        linear-gradient(180deg, #F3EEFB 0%, #F7F4FA 100%);
+    }
+    .ribbon-mark {
+      width: 66px; height: 66px;
+      margin: 0 auto 12px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #2C1E42, #52357A);
+      display: grid; place-items: center;
+      box-shadow: 0 10px 24px rgba(82, 53, 122, 0.25);
+    }
+    .kicker {
+      font-size: 10px; letter-spacing: 2.4px; text-transform: uppercase;
+      color: #6B46C1; font-weight: 700;
+    }
+    h1 {
+      font-size: 26px; font-weight: 800; line-height: 1.15;
+      color: var(--deep); margin: 8px 0 6px;
+    }
+    h1 em {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 32px; font-style: italic; font-weight: 600; color: #7C3AED;
+    }
+    .hero-sub { font-size: 13px; color: var(--muted); max-width: 340px; margin: 0 auto; }
+    .pass-card {
+      margin: 14px 16px 0;
+      border-radius: 24px;
+      padding: 22px 20px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(196, 181, 253, 0.45), transparent 50%),
+        radial-gradient(circle at 15% 95%, rgba(244, 114, 182, 0.28), transparent 52%),
+        linear-gradient(135deg, #241935 0%, #412966 60%, #2B1B45 100%);
+      box-shadow: 0 16px 34px rgba(36, 25, 53, 0.26);
+    }
+    .pass-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #DDD6FE;
+      margin-bottom: 14px;
+    }
+    .pass-name { font-size: 21px; font-weight: 800; line-height: 1.2; }
+    .pass-meta { font-size: 12px; color: #DDD6FE; margin-top: 4px; }
+    .pass-foot {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-top: 16px; padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .pass-tag {
+      font-size: 11px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 10px; border-radius: 999px;
+    }
+    .pass-price { font-size: 26px; font-weight: 800; line-height: 1; white-space: nowrap; }
+    .chips {
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+      padding: 14px 16px 0;
+    }
+    .chip {
+      font-size: 11px; font-weight: 600; color: #5B3E8C;
+      background: var(--orchid-soft);
+      padding: 5px 10px; border-radius: 999px;
+    }
+    .section { padding: 18px 16px 0; }
+    .sec-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 10px;
+    }
+    .plan-list { display: flex; flex-direction: column; gap: 10px; }
+    .plan-btn {
+      width: 100%; text-align: left;
+      background: var(--card);
+      border: 1.5px solid #E5DCF2;
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor: pointer; font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .plan-btn.active {
+      border-color: var(--orchid);
+      background: #FBF9FF;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.14);
+    }
+    .pl-top {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+      margin-bottom: 4px;
+    }
+    .pl-name { font-size: 15px; font-weight: 700; color: var(--deep); }
+    .pl-price { font-size: 17px; font-weight: 800; color: #7C3AED; white-space: nowrap; }
+    .pl-desc { font-size: 12px; color: var(--muted); }
+    .badge {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      background: #7C3AED; color: #fff; padding: 2px 7px; border-radius: 999px; margin-left: 6px;
+    }
+    .cfg {
+      background: var(--card); border: 1px solid #E5DCF2;
+      border-radius: 16px; padding: 14px;
+    }
+    .fmt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .fmt-btn {
+      border: 1.5px solid #DDD2EE; background: #FAF8FE; color: #523A78;
+      padding: 9px 6px; border-radius: 10px; font-size: 11px; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .fmt-btn.active { background: var(--deep); color: #fff; border-color: var(--deep); }
+    .input {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1.5px solid #DDD2EE; background: #fff; color: var(--ink);
+      font-size: 13px; outline: none; font-family: inherit;
+    }
+    .footer-card {
+      margin: 18px 16px 0;
+      background: #EFE9F8;
+      border-radius: 16px;
+      padding: 15px 16px;
+      font-size: 12px; color: var(--muted);
+    }
+    .footer-card strong { color: var(--deep); }
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      background: rgba(247, 244, 250, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid #E3D9F2;
+      padding: 12px 16px 16px; z-index: 20;
+    }
+    .cta-btn {
+      display: block; width: 100%; text-align: center;
+      background: linear-gradient(90deg, #6D28D9 0%, #9333EA 100%);
+      color: #fff; text-decoration: none;
+      font-size: 14px; font-weight: 700; padding: 15px 18px; border-radius: 14px;
+      box-shadow: 0 8px 22px rgba(109, 40, 217, 0.28);
+    }
+    .cta-sub { text-align: center; font-size: 11px; color: var(--muted); margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="ribbon-mark" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+          <path d="M12 34C12 20 22 12 36 14C28 20 24 28 32 36" stroke="#E9D5FF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="34" cy="14" r="3" fill="#C4B5FD"/>
+        </svg>
+      </div>
+      <div class="kicker">Superstretching · Йошкар-Ола</div>
+      <h1>Подарите <em>лёгкость</em> и гибкость в новом году</h1>
+      <p class="hero-sub">Единый подарочный сертификат на все направления студии · без привязки к дате старта</p>
+    </header>
+
+    <div class="pass-card">
+      <div class="pass-top">
+        <span>SUPERSTRETCHING</span>
+        <span>GIFT PASS</span>
+      </div>
+      <div class="pass-name" id="previewName">Месяц заботы о себе · 8 занятий</div>
+      <div class="pass-meta" id="previewWho">Электронный сертификат в мессенджер</div>
+      <div class="pass-foot">
+        <span class="pass-tag">Единый абонемент</span>
+        <div class="pass-price" id="previewPrice">4 200 ₽</div>
+      </div>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Растяжка</span>
+      <span class="chip">Аэростретчинг</span>
+      <span class="chip">Пилатес</span>
+      <span class="chip">Здоровая спина</span>
+      <span class="chip">Йога</span>
+    </div>
+
+    <section class="section">
+      <div class="sec-title">1. Выберите подарочный абонемент</div>
+      <div class="plan-list">
+        <button type="button" class="plan-btn" data-idx="0">
+          <div class="pl-top">
+            <span class="pl-name">Старт · 4 занятия</span>
+            <span class="pl-price">2 400 ₽</span>
+          </div>
+          <div class="pl-desc">Идеально, чтобы попробовать гамаки, растяжку и здоровую спину</div>
+        </button>
+
+        <button type="button" class="plan-btn active" data-idx="1">
+          <div class="pl-top">
+            <span class="pl-name">Месяц заботы · 8 занятий <span class="badge">ХИТ</span></span>
+            <span class="pl-price">4 200 ₽</span>
+          </div>
+          <div class="pl-desc">Единый доступ ко всем направлениям студии в мини-группах</div>
+        </button>
+
+        <button type="button" class="plan-btn" data-idx="2">
+          <div class="pl-top">
+            <span class="pl-name">Курс «Перезагрузка» · 16 занятий</span>
+            <span class="pl-price">6 900 ₽</span>
+          </div>
+          <div class="pl-desc">Заметный результат для спины, осанки и шпагата на 2–3 месяца</div>
+        </button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-title">2. Оформление подарка</div>
+      <div class="cfg">
+        <div class="fmt-row">
+          <button type="button" class="fmt-btn active" data-fmt="Электронный сертификат в мессенджер">Электронный PDF</button>
+          <button type="button" class="fmt-btn" data-fmt="Фирменный бумажный в студии">Бумажный в студии</button>
+        </div>
+        <input id="recipient" class="input" type="text" placeholder="Имя получателя (например: для подруги / сестры)" />
+      </div>
+    </section>
+
+    <footer class="footer-card">
+      <strong>Студия растяжки Superstretching</strong><br />
+      ул. Советская, 105 (1 этаж) · Йошкар-Ола<br />
+      Телефон: +7 (960) 090-73-73 · активация с первого визита
+    </footer>
+  </div>
+
+  <div class="sticky-bar">
+    <a id="cta" class="cta-btn" href="#" target="_blank">Оформить сертификат — 4 200 ₽</a>
+    <div class="cta-sub">Откроется чат с администратором · подготовим за 10 минут</div>
+  </div>
+
+  <script>
+    const phone = "79600907373";
+    const plans = [
+      { name: "Старт · 4 занятия", price: "2 400 ₽" },
+      { name: "Месяц заботы о себе · 8 занятий", price: "4 200 ₽" },
+      { name: "Курс «Перезагрузка» · 16 занятий", price: "6 900 ₽" }
+    ];
+    let idx = 1;
+    let fmt = "Электронный сертификат в мессенджер";
+    const previewName = document.getElementById("previewName");
+    const previewPrice = document.getElementById("previewPrice");
+    const previewWho = document.getElementById("previewWho");
+    const cta = document.getElementById("cta");
+    const recipient = document.getElementById("recipient");
+
+    function render() {
+      const p = plans[idx];
+      const who = recipient.value.trim();
+      previewName.textContent = p.name;
+      previewPrice.textContent = p.price;
+      previewWho.textContent = who ? `Для: ${who} · ${fmt}` : fmt;
+      cta.textContent = `Оформить сертификат — ${p.price}`;
+      const text = `Здравствуйте! Хочу оформить подарочный сертификат в студию Superstretching:\n• Абонемент: ${p.name} (${p.price})\n• Формат: ${fmt}${who ? `\n• Для кого: ${who}` : ""}`;
+      cta.href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    }
+
+    document.querySelectorAll(".plan-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".plan-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        idx = Number(b.dataset.idx);
+        render();
+      });
+    });
+    document.querySelectorAll(".fmt-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".fmt-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        fmt = b.dataset.fmt;
+        render();
+      });
+    });
+    recipient.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>

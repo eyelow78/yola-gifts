@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подарочный сертификат — Кафе-кондитерская «Светлица» | Йошкар-Ола</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Warm French Patisserie Cream, Espresso & Berry Velvet for Светлица */
+    :root {
+      --bg: #FDF7F0;
+      --card: #FFFFFF;
+      --espresso: #2E1D16;
+      --caramel: #C77E3C;
+      --berry: #A93F4F;
+      --cream-dark: #F3E6D8;
+      --muted: #7B6357;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #EFE2D4;
+      color: var(--espresso);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      box-shadow: 0 20px 60px rgba(46, 29, 22, 0.14);
+      padding-bottom: 108px;
+    }
+    .hero {
+      padding: 28px 20px 20px;
+      text-align: center;
+      background: linear-gradient(180deg, #F7EBD9 0%, #FDF7F0 100%);
+    }
+    .bakery-seal {
+      width: 68px; height: 68px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--espresso);
+      border: 2px solid var(--caramel);
+      display: grid; place-items: center;
+    }
+    .kicker {
+      font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--berry); font-weight: 700;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 34px; font-weight: 700; line-height: 1.06;
+      color: var(--espresso); margin: 6px 0 8px;
+    }
+    .hero-sub { font-size: 13px; color: var(--muted); max-width: 340px; margin: 0 auto; }
+    .sweet-card {
+      margin: 14px 16px 0;
+      border-radius: 22px;
+      padding: 20px;
+      color: #FFF9F3;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(226, 165, 102, 0.35), transparent 52%),
+        radial-gradient(circle at 12% 90%, rgba(169, 63, 79, 0.42), transparent 55%),
+        linear-gradient(135deg, #352119 0%, #241510 100%);
+      border: 1.5px solid rgba(209, 146, 86, 0.55);
+      box-shadow: 0 14px 32px rgba(46, 29, 22, 0.24);
+    }
+    .sc-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 10px; letter-spacing: 2.2px; text-transform: uppercase;
+      color: #F0CBA2; margin-bottom: 12px;
+    }
+    .sc-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 27px; font-weight: 700; line-height: 1.1;
+    }
+    .sc-meta { font-size: 12px; color: #E8D5C4; margin-top: 4px; }
+    .sc-bottom {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-top: 16px; padding-top: 12px;
+      border-top: 1px solid rgba(240, 203, 162, 0.25);
+    }
+    .sc-addr { font-size: 11px; color: #F0CBA2; }
+    .sc-price {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 30px; font-weight: 700; color: #F7D8B5; line-height: 1; white-space: nowrap;
+    }
+    .section { padding: 18px 16px 0; }
+    .sec-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 10px;
+    }
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: var(--cream-dark); padding: 5px; border-radius: 14px; margin-bottom: 12px;
+    }
+    .tab-btn {
+      border: none; background: transparent; color: #6B5246;
+      padding: 10px 4px; border-radius: 10px; font-size: 11px; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .tab-btn.active {
+      background: var(--espresso); color: #F7D8B5;
+      box-shadow: 0 4px 12px rgba(46, 29, 22, 0.2);
+    }
+    .detail-box {
+      background: var(--card);
+      border: 1px solid #EADBCB;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .d-top {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+      margin-bottom: 6px;
+    }
+    .d-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 24px; font-weight: 700; color: var(--espresso); line-height: 1.1;
+    }
+    .d-price {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 24px; font-weight: 700; color: var(--berry); white-space: nowrap;
+    }
+    .d-desc { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .d-list {
+      list-style: none; display: flex; flex-direction: column; gap: 5px;
+      font-size: 12px; color: var(--espresso); padding-top: 10px; border-top: 1px solid #F3E9DF;
+    }
+    .d-list li::before { content: "• "; color: var(--caramel); font-weight: 700; }
+    .cfg {
+      background: var(--card); border: 1px solid #EADBCB;
+      border-radius: 16px; padding: 14px;
+    }
+    .fmt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .fmt-btn {
+      border: 1.5px solid #E3CEB9; background: #FDF9F4; color: #5C4337;
+      padding: 9px 6px; border-radius: 10px; font-size: 11px; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .fmt-btn.active { background: var(--berry); color: #fff; border-color: var(--berry); }
+    .input {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1.5px solid #E3CEB9; background: #fff; color: var(--espresso);
+      font-size: 13px; outline: none; font-family: inherit;
+    }
+    .footer-card {
+      margin: 18px 16px 0;
+      background: var(--cream-dark);
+      border-radius: 16px;
+      padding: 15px 16px;
+      font-size: 12px; color: var(--muted);
+    }
+    .footer-card strong { color: var(--espresso); }
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      background: rgba(253, 247, 240, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid #E8D8C8;
+      padding: 12px 16px 16px; z-index: 20;
+    }
+    .cta-btn {
+      display: block; width: 100%; text-align: center;
+      background: linear-gradient(90deg, #9A3545 0%, #BD4F5F 100%);
+      color: #fff; text-decoration: none;
+      font-size: 14px; font-weight: 700; padding: 15px 18px; border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(169, 63, 79, 0.26);
+    }
+    .cta-sub { text-align: center; font-size: 11px; color: var(--muted); margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="bakery-seal" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+          <path d="M12 24H34V31C34 36 29.5 39 23 39C16.5 39 12 36 12 31V24Z" stroke="#F0CBA2" stroke-width="2.6"/>
+          <path d="M34 26H37C39.2 26 41 27.6 41 29.8C41 32 39.2 33.5 37 33.5H34" stroke="#F0CBA2" stroke-width="2.6"/>
+          <path d="M18 17C18 14 20 13 20 10M24 17C24 14 26 13 26 10" stroke="#C77E3C" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="kicker">Кафе-кондитерская «Светлица» · 2 точки</div>
+      <h1>Вкусный подарок на Новый год</h1>
+      <p class="hero-sub">Завтраки, авторские муссовые десерты, бенто-торты и кофе · оформление за 2 минуты</p>
+    </header>
+
+    <div class="sweet-card">
+      <div class="sc-top">
+        <span>СВЕТЛИЦА · ЙОШКАР-ОЛА</span>
+        <span>SWEET GIFT</span>
+      </div>
+      <div class="sc-name" id="previewName">Бенто-торт + кофе</div>
+      <div class="sc-meta" id="previewWho">Электронный сертификат в мессенджер</div>
+      <div class="sc-bottom">
+        <div class="sc-addr">Кремлёвская, 39 · Гагарина, 4</div>
+        <div class="sc-price" id="previewPrice">2 000 ₽</div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="sec-title">1. Выберите сладкий подарок</div>
+      <div class="tabs">
+        <button type="button" class="tab-btn" data-idx="0">Завтрак<br>1 500 ₽</button>
+        <button type="button" class="tab-btn active" data-idx="1">Бенто + кофе ★<br>2 000 ₽</button>
+        <button type="button" class="tab-btn" data-idx="2">Депозит<br>3 000 ₽</button>
+      </div>
+      <div class="detail-box" id="detailBox"></div>
+    </section>
+
+    <section class="section">
+      <div class="sec-title">2. Как подарить</div>
+      <div class="cfg">
+        <div class="fmt-row">
+          <button type="button" class="fmt-btn active" data-fmt="Электронный сертификат в мессенджер">Электронный PDF</button>
+          <button type="button" class="fmt-btn" data-fmt="Бумажная открытка в кафе">Открытка в кафе</button>
+        </div>
+        <input id="recipient" class="input" type="text" placeholder="Имя получателя (например: для коллеги / мамы)" />
+      </div>
+    </section>
+
+    <footer class="footer-card">
+      <strong>Кафе-кондитерская «Светлица»</strong><br />
+      ул. Кремлёвская, 39 · пр. Гагарина, 4<br />
+      Телефон для справок и тортов на заказ: +7 (902) 430-03-04
+    </footer>
+  </div>
+
+  <div class="sticky-bar">
+    <a id="cta" class="cta-btn" href="#" target="_blank">Подарить сертификат — 2 000 ₽</a>
+    <div class="cta-sub">Откроется чат в WhatsApp · оформим быстро без очередей</div>
+  </div>
+
+  <script>
+    const phone = "79024300304";
+    const items = [
+      {
+        name: "Завтрак на двоих",
+        price: "1 500 ₽",
+        desc: "Уютное утро в центре города — отличный подарок для пары, друзей или родителей.",
+        list: ["2 фирменных сета (с ростбифом, индейкой или вафлей с лососем)", "Два авторских кофе, матча или какао", "Можно прийти в любой день в кафе на Кремлёвской, 39"]
+      },
+      {
+        name: "Праздничный бенто-торт + кофе",
+        price: "2 000 ₽",
+        desc: "Фирменный муссовый бенто-торт с индивидуальной надписью и любимые напитки.",
+        list: ["Муссовый бенто-торт или набор пирожных", "Авторский кофе / клубника в шоколаде на выбор", "Идеально в качестве подарка коллеге или близким"]
+      },
+      {
+        name: "Сладкий депозит «Светлица»",
+        price: "3 000 ₽",
+        desc: "Универсальный сертификат на завтраки, десерты, меренговые рулеты и торты на заказ.",
+        list: ["Действует в обеих точках (Кремлёвская, 39 и Гагарина, 4)", "Можно использовать за один или несколько визитов", "Подходит для заказа праздничного торта"]
+      }
+    ];
+
+    let idx = 1;
+    let fmt = "Электронный сертификат в мессенджер";
+    const detailBox = document.getElementById("detailBox");
+    const previewName = document.getElementById("previewName");
+    const previewPrice = document.getElementById("previewPrice");
+    const previewWho = document.getElementById("previewWho");
+    const cta = document.getElementById("cta");
+    const recipient = document.getElementById("recipient");
+
+    function render() {
+      const it = items[idx];
+      detailBox.innerHTML = `
+        <div class="d-top">
+          <div class="d-name">${it.name}</div>
+          <div class="d-price">${it.price}</div>
+        </div>
+        <p class="d-desc">${it.desc}</p>
+        <ul class="d-list">${it.list.map(x => `<li>${x}</li>`).join("")}</ul>
+      `;
+      const who = recipient.value.trim();
+      previewName.textContent = it.name;
+      previewPrice.textContent = it.price;
+      previewWho.textContent = who ? `Для: ${who} · ${fmt}` : fmt;
+      cta.textContent = `Подарить сертификат — ${it.price}`;
+      const text = `Здравствуйте! Хочу оформить подарочный сертификат в кафе-кондитерскую «Светлица»:\n• Вариант: ${it.name} (${it.price})\n• Формат: ${fmt}${who ? `\n• Для кого: ${who}` : ""}`;
+      cta.href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        idx = Number(b.dataset.idx);
+        render();
+      });
+    });
+    document.querySelectorAll(".fmt-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".fmt-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        fmt = b.dataset.fmt;
+        render();
+      });
+    });
+    recipient.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>

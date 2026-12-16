@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подарочный сертификат — Барбершоп БОРОДАЧИ'О | Йошкар-Ола</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Vintage Craft Leather & Whiskey Copper Barbershop for БОРОДАЧИ'О */
+    :root {
+      --bg: #110E0C;
+      --surface: #1B1613;
+      --copper: #D18842;
+      --copper-light: #F0B77A;
+      --cream: #F3ECE2;
+      --muted: #A4988C;
+      --border: #2F2620;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #080605;
+      color: var(--cream);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      box-shadow: 0 20px 64px rgba(0, 0, 0, 0.85);
+      padding-bottom: 108px;
+    }
+    .top-trim {
+      height: 4px;
+      background: linear-gradient(90deg, #7C4719, #E8A864, #7C4719);
+    }
+    .hero {
+      padding: 26px 20px 22px;
+      background: radial-gradient(circle at 80% 0%, rgba(209, 136, 66, 0.18), transparent 55%);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-row {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 20px;
+    }
+    .emblem {
+      width: 64px; height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #271E17, #16110E);
+      border: 1.5px solid var(--copper);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: "Oswald", sans-serif;
+      font-size: 30px; font-weight: 700; letter-spacing: 1.6px; line-height: 1;
+      text-transform: uppercase; color: #fff;
+    }
+    .brand-sub {
+      font-size: 12px; color: var(--copper-light); font-weight: 600; margin-top: 4px;
+    }
+    .brand-addr {
+      font-size: 11px; color: var(--muted); margin-top: 2px;
+    }
+    /* Stitched leather-style gift voucher */
+    .voucher {
+      background: linear-gradient(140deg, #241B15 0%, #15100D 100%);
+      border: 1.5px solid var(--copper);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .voucher-inner {
+      border: 1px dashed rgba(209, 136, 66, 0.5);
+      border-radius: 11px;
+      padding: 16px;
+    }
+    .v-kicker {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "Oswald", sans-serif;
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--copper-light);
+      margin-bottom: 8px;
+    }
+    .v-name {
+      font-family: "Oswald", sans-serif;
+      font-size: 26px; line-height: 1.08; text-transform: uppercase; color: #fff;
+    }
+    .v-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .v-bottom {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-top: 14px; padding-top: 12px;
+      border-top: 1px solid rgba(209, 136, 66, 0.25);
+    }
+    .v-badge {
+      font-size: 11px; color: var(--cream); background: rgba(209, 136, 66, 0.16);
+      border: 1px solid rgba(209, 136, 66, 0.4);
+      padding: 4px 9px; border-radius: 6px;
+    }
+    .v-price {
+      font-family: "Oswald", sans-serif;
+      font-size: 30px; font-weight: 700; color: var(--copper-light); line-height: 1;
+    }
+    .section { padding: 20px 18px 0; }
+    .sec-title {
+      font-family: "Oswald", sans-serif;
+      font-size: 14px; letter-spacing: 1.8px; text-transform: uppercase;
+      color: var(--copper-light); margin-bottom: 12px;
+    }
+    .cards { display: flex; flex-direction: column; gap: 10px; }
+    .pcard {
+      width: 100%; text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 15px;
+      color: var(--cream);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .pcard.active {
+      border-color: var(--copper);
+      background: #221A14;
+      box-shadow: 0 0 0 1px rgba(209, 136, 66, 0.3);
+    }
+    .pcard-top {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      margin-bottom: 4px;
+    }
+    .pcard-name {
+      font-family: "Oswald", sans-serif;
+      font-size: 19px; letter-spacing: 0.4px; text-transform: uppercase;
+    }
+    .pcard-price {
+      font-family: "Oswald", sans-serif;
+      font-size: 20px; color: var(--copper-light); white-space: nowrap;
+    }
+    .pcard-desc { font-size: 12px; color: var(--muted); }
+    .hit-pill {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      background: var(--copper); color: #110E0C;
+      padding: 2px 7px; border-radius: 4px; margin-left: 6px; vertical-align: middle;
+    }
+    .cfg-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .fmt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .fmt-btn {
+      border: 1.5px solid var(--border); background: #14100E; color: var(--muted);
+      padding: 10px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .fmt-btn.active { background: var(--copper); color: #110E0C; border-color: var(--copper); font-weight: 700; }
+    .input {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: #120F0D; color: #fff; font-size: 13px; outline: none; font-family: inherit;
+    }
+    .input::placeholder { color: #786D63; }
+    .info-box {
+      margin: 18px 18px 0;
+      background: #17120F;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .info-box strong { color: var(--cream); }
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      background: rgba(17, 14, 12, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px 16px; z-index: 20;
+    }
+    .cta-btn {
+      display: block; width: 100%; text-align: center;
+      background: linear-gradient(90deg, #C77A32 0%, #EAB071 100%);
+      color: #110E0C; text-decoration: none;
+      font-family: "Oswald", sans-serif;
+      font-size: 17px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+      padding: 14px 18px; border-radius: 12px;
+    }
+    .cta-sub { text-align: center; font-size: 11px; color: var(--muted); margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top-trim"></div>
+    <header class="hero">
+      <div class="brand-row">
+        <div class="emblem" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+            <path d="M12 14L36 34M36 14L12 34" stroke="#E8A864" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="24" cy="11" r="2.5" fill="#D18842"/>
+            <circle cx="24" cy="37" r="2.5" fill="#D18842"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">БОРОДАЧИ'О</div>
+          <div class="brand-sub">Подарочный сертификат · Мужская территория</div>
+          <div class="brand-addr">ул. Первомайская, 101 · Йошкар-Ола</div>
+        </div>
+      </div>
+
+      <div class="voucher">
+        <div class="voucher-inner">
+          <div class="v-kicker">
+            <span>GIFT VOUCHER</span>
+            <span>YOSHKAR-OLA</span>
+          </div>
+          <div class="v-name" id="previewName">КОМПЛЕКС №2: СТРИЖКА + БОРОДА</div>
+          <div class="v-meta" id="previewWho">Электронный сертификат в мессенджер</div>
+          <div class="v-bottom">
+            <span class="v-badge">Без привязки к дате</span>
+            <div class="v-price" id="previewPrice">1 800 ₽</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="sec-title">1. Выберите вариант подарка</div>
+      <div class="cards" id="cards">
+        <button type="button" class="pcard" data-idx="0">
+          <div class="pcard-top">
+            <span class="pcard-name">Барберская стрижка</span>
+            <span class="pcard-price">1 300 ₽</span>
+          </div>
+          <div class="pcard-desc">Стрижка от барбера, мытьё головы и фирменная укладка</div>
+        </button>
+
+        <button type="button" class="pcard active" data-idx="1">
+          <div class="pcard-top">
+            <span class="pcard-name">Комплекс №2 <span class="hit-pill">ХИТ</span></span>
+            <span class="pcard-price">1 800 ₽</span>
+          </div>
+          <div class="pcard-desc">Барберская стрижка + оформление бороды + мытьё и укладка</div>
+        </button>
+
+        <button type="button" class="pcard" data-idx="2">
+          <div class="pcard-top">
+            <span class="pcard-name">Клубный депозит (3 визита)</span>
+            <span class="pcard-price">3 500 ₽</span>
+          </div>
+          <div class="pcard-desc">Подарочный номинал на стрижки, бороду, королевское бритьё или «Отец + сын»</div>
+        </button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-title">2. Как вручить</div>
+      <div class="cfg-panel">
+        <div class="fmt-row">
+          <button type="button" class="fmt-btn active" data-fmt="Электронный сертификат в мессенджер">Электронный PDF</button>
+          <button type="button" class="fmt-btn" data-fmt="Фирменный бумажный в барбершопе">Бумажный в салоне</button>
+        </div>
+        <input id="recipient" class="input" type="text" placeholder="Кому подарок (например: для мужа / брата)" />
+      </div>
+    </section>
+
+    <footer class="info-box">
+      <strong>БОРОДАЧИ'О</strong> · ул. Первомайская, 101<br />
+      Оформление за 5 минут · запись через DIKIDI или по телефону +7 (937) 111-50-04
+    </footer>
+  </div>
+
+  <div class="sticky-bar">
+    <a id="cta" class="cta-btn" href="#" target="_blank">Забрать сертификат — 1 800 ₽</a>
+    <div class="cta-sub">Напишем в WhatsApp · оформим сразу без лишних вопросов</div>
+  </div>
+
+  <script>
+    const phone = "79371115004";
+    const plans = [
+      { name: "Барберская стрижка", price: "1 300 ₽" },
+      { name: "Комплекс №2: Стрижка + борода", price: "1 800 ₽" },
+      { name: "Клубный депозит (3 визита)", price: "3 500 ₽" }
+    ];
+    let idx = 1;
+    let fmt = "Электронный сертификат в мессенджер";
+    const previewName = document.getElementById("previewName");
+    const previewPrice = document.getElementById("previewPrice");
+    const previewWho = document.getElementById("previewWho");
+    const cta = document.getElementById("cta");
+    const recipient = document.getElementById("recipient");
+
+    function render() {
+      const p = plans[idx];
+      const who = recipient.value.trim();
+      previewName.textContent = p.name;
+      previewPrice.textContent = p.price;
+      previewWho.textContent = who ? `Для: ${who} · ${fmt}` : fmt;
+      cta.textContent = `Забрать сертификат — ${p.price}`;
+      const text = `Здравствуйте! Хочу оформить подарочный сертификат в барбершоп БОРОДАЧИ'О:\n• Вариант: ${p.name} (${p.price})\n• Формат: ${fmt}${who ? `\n• Для кого: ${who}` : ""}`;
+      cta.href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    }
+
+    document.querySelectorAll(".pcard").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pcard").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        idx = Number(btn.dataset.idx);
+        render();
+      });
+    });
+
+    document.querySelectorAll(".fmt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".fmt-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        fmt = btn.dataset.fmt;
+        render();
+      });
+    });
+
+    recipient.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
