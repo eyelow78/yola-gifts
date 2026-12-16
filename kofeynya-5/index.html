@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Кофейный билет — КОФЕЙНЯ № 5 | Йошкар-Ола</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Sunny botanical specialty-cafe menu & stamped coffee-pass layout for Кофейня №5 */
+    :root {
+      --bg: #F7F3EE;
+      --surface: #FFFFFF;
+      --green: #1E6B47;
+      --green-soft: #E5F1EA;
+      --red: #B41218;
+      --red-bright: #C91A20;
+      --crema: #EFE3D3;
+      --ink: #1A1A1A;
+      --muted: #65615B;
+      --border: #E5DDD2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #E8E1D7;
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      box-shadow: 0 14px 48px rgba(26, 26, 26, 0.12);
+      padding-bottom: 104px;
+    }
+    /* Full-bleed real cover photo (iconic glossy red cappuccino cup + croissant!) */
+    .cafe-banner {
+      position: relative;
+      height: 195px;
+      overflow: hidden;
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+    }
+    .cafe-banner img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .banner-pill {
+      position: absolute;
+      top: 14px; left: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--green);
+      font-size: 11px; font-weight: 800;
+      padding: 6px 12px; border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    }
+    .logo-wrap {
+      position: relative;
+      margin: -46px 20px 0;
+      display: flex; align-items: flex-end; gap: 14px;
+      z-index: 2;
+    }
+    .real-logo {
+      width: 86px; height: 86px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--bg);
+      background: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
+    }
+    .brand-info { padding-bottom: 6px; }
+    .brand-title { font-size: 20px; font-weight: 800; letter-spacing: 1.2px; color: var(--ink); line-height: 1.1; }
+    .brand-sub { font-size: 12px; color: var(--green); font-weight: 700; }
+    .intro {
+      padding: 16px 20px 0;
+    }
+    h1 { font-size: 24px; font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
+    h1 span { color: var(--red); }
+    .intro p { font-size: 13px; color: var(--muted); }
+    /* 2-col + full-width featured specialty cafe menu grid (unique layout!) */
+    .menu-grid {
+      padding: 18px 20px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .menu-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 15px 14px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .menu-card:active { transform: scale(0.98); }
+    .menu-card.wide {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFF7F7 100%);
+    }
+    .menu-card.selected {
+      border-color: var(--green);
+      box-shadow: 0 8px 22px rgba(30, 107, 71, 0.14);
+    }
+    .mc-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--crema);
+      color: var(--ink);
+      font-size: 10px; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .mc-tag.hit { background: var(--red-bright); color: #fff; }
+    .mc-name { font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.2; margin-bottom: 5px; }
+    .mc-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .mc-price { font-size: 19px; font-weight: 800; color: var(--green); }
+    /* Playful stamped Coffee Pass preview */
+    .pass-wrap {
+      padding: 20px 20px 0;
+    }
+    .coffee-pass {
+      background: var(--green);
+      color: #fff;
+      border-radius: 22px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 26px rgba(30, 107, 71, 0.24);
+    }
+    .pass-stamp {
+      position: absolute;
+      right: 14px; top: 14px;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 255, 255, 0.7);
+      background: var(--red-bright);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      font-size: 9px; font-weight: 800; line-height: 1.1; text-transform: uppercase;
+      transform: rotate(10deg);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .pass-kicker {
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #C5E4D3; font-weight: 700;
+    }
+    .pass-title {
+      font-size: 20px; font-weight: 800; margin: 6px 64px 4px 0; line-height: 1.15;
+    }
+    .pass-who { font-size: 12px; color: #D7EFE1; }
+    .pass-div {
+      border-top: 2px dashed rgba(255, 255, 255, 0.3);
+      margin: 14px 0 12px;
+    }
+    .pass-bot {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .pass-addr { font-size: 11px; color: #C5E4D3; }
+    .pass-price { font-size: 24px; font-weight: 800; color: #fff; }
+    .form-card {
+      margin: 18px 20px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+    }
+    .format-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .fmt-btn {
+      border: 1.5px solid var(--border); background: var(--bg); color: var(--ink);
+      padding: 10px 8px; border-radius: 12px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .fmt-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+    .input {
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: #fff;
+      color: var(--ink); font-size: 13px; outline: none; font-family: inherit;
+    }
+    .input:focus { border-color: var(--green); }
+    .foot {
+      padding: 18px 20px 0;
+      text-align: center; font-size: 12px; color: var(--muted);
+    }
+    .foot strong { color: var(--ink); }
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 12px 20px 16px; z-index: 20;
+    }
+    .cta-btn {
+      display: block; width: 100%; text-align: center;
+      background: var(--red); color: #FFFFFF; text-decoration: none;
+      font-size: 15px; font-weight: 800; padding: 15px 18px; border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(180, 18, 24, 0.25);
+    }
+    .cta-sub { text-align: center; font-size: 11px; color: var(--muted); margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="cafe-banner">
+      <img src="cover.jpg" alt="Кофейня №5 — капучино в красной чашке и круассан" />
+      <div class="banner-pill">🌿 Самая зелёная кофейня</div>
+    </div>
+
+    <div class="logo-wrap">
+      <img class="real-logo" src="logo.jpg" alt="Логотип Кофейня № 5" />
+      <div class="brand-info">
+        <div class="brand-title">КОФЕЙНЯ № 5</div>
+        <div class="brand-sub">бульвар Чавайна, 41</div>
+      </div>
+    </div>
+
+    <section class="intro">
+      <h1>Подарите <span>уютные завтраки</span> и ароматный кофе</h1>
+      <p>Выберите кофейный билет ниже — оформим электронный за 5 минут или отложим бумажный на баре.</p>
+    </section>
+
+    <section class="menu-grid">
+      <div class="menu-card wide selected" data-name="Неделя кофе и десертов" data-price="2 500 ₽">
+        <span class="mc-tag hit">Хит к Новому году</span>
+        <div class="mc-name">Неделя кофе и десертов</div>
+        <p class="mc-desc">Депозит на любые авторские напитки, круассаны и чизкейки — можно тратить частями все каникулы.</p>
+        <div class="mc-price">2 500 ₽</div>
+      </div>
+
+      <div class="menu-card" data-name="Завтрак на двоих" data-price="1 500 ₽">
+        <div>
+          <span class="mc-tag">Утро вдвоём</span>
+          <div class="mc-name">Завтрак на двоих</div>
+          <p class="mc-desc">Сырники или боулы + 2 чашки кофе.</p>
+        </div>
+        <div class="mc-price">1 500 ₽</div>
+      </div>
+
+      <div class="menu-card" data-name="Депозит «Кофейный месяц»" data-price="5 000 ₽">
+        <div>
+          <span class="mc-tag">Кофеману</span>
+          <div class="mc-name">Кофейный месяц</div>
+          <p class="mc-desc">Месяц любимого кофе и встреч.</p>
+        </div>
+        <div class="mc-price">5 000 ₽</div>
+      </div>
+    </section>
+
+    <section class="pass-wrap">
+      <div class="coffee-pass">
+        <div class="pass-stamp">Подарок<br>№ 5</div>
+        <div class="pass-kicker">Кофейный билет · Йошкар-Ола</div>
+        <div class="pass-title" id="previewName">Неделя кофе и десертов</div>
+        <div class="pass-who" id="previewWho">Электронный в мессенджер</div>
+        <div class="pass-div"></div>
+        <div class="pass-bot">
+          <span class="pass-addr">б-р Чавайна, 41 · покажите бариста</span>
+          <span class="pass-price" id="previewPrice">2 500 ₽</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-card">
+      <div class="format-toggle">
+        <button type="button" class="fmt-btn active" data-fmt="Электронный в мессенджер">Электронный</button>
+        <button type="button" class="fmt-btn" data-fmt="Бумажный на б-ре Чавайна, 41">Бумажный на баре</button>
+      </div>
+      <input id="recipient" class="input" type="text" placeholder="Кому подпишем билет? (необязательно)" />
+    </section>
+
+    <footer class="foot">
+      <strong>КОФЕЙНЯ № 5</strong> · Йошкар-Ола, бульвар Чавайна, 41 · +7 (925) 333-02-23
+    </footer>
+  </div>
+
+  <div class="sticky-bar">
+    <a id="cta" class="cta-btn" href="#" target="_blank">Подарить билет за 2 500 ₽</a>
+    <div class="cta-sub">Откроется WhatsApp кофейни · быстрый ответ</div>
+  </div>
+
+  <script>
+    const phone = "79253330223";
+    let selectedName = "Неделя кофе и десертов";
+    let selectedPrice = "2 500 ₽";
+    let selectedFormat = "Электронный в мессенджер";
+    const cta = document.getElementById("cta");
+    const recipientInput = document.getElementById("recipient");
+    const previewName = document.getElementById("previewName");
+    const previewPrice = document.getElementById("previewPrice");
+    const previewWho = document.getElementById("previewWho");
+
+    function updateUI() {
+      const who = recipientInput.value.trim();
+      previewName.textContent = selectedName;
+      previewPrice.textContent = selectedPrice;
+      previewWho.textContent = who ? `Для: ${who} · ${selectedFormat}` : selectedFormat;
+      cta.textContent = `Подарить билет за ${selectedPrice}`;
+      const text = `Здравствуйте! Хочу оформить подарочный сертификат в Кофейню №5:\n• Вариант: ${selectedName} (${selectedPrice})\n• Формат: ${selectedFormat}${who ? `\n• Кому: ${who}` : ""}`;
+      cta.href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    }
+
+    document.querySelectorAll(".menu-card").forEach(el => {
+      el.addEventListener("click", () => {
+        document.querySelectorAll(".menu-card").forEach(c => c.classList.remove("selected"));
+        el.classList.add("selected");
+        selectedName = el.dataset.name;
+        selectedPrice = el.dataset.price;
+        updateUI();
+      });
+    });
+
+    document.querySelectorAll(".fmt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".fmt-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedFormat = btn.dataset.fmt;
+        updateUI();
+      });
+    });
+
+    recipientInput.addEventListener("input", updateUI);
+    updateUI();
+  </script>
+</body>
+</html>

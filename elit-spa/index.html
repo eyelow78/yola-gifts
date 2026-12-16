@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подарочный сертификат — Элит студия SPA | Йошкар-Ола</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #071A14;
+      --emerald: #0B6E4F;
+      --emerald-dark: #063A2B;
+      --gold: #D4AF37;
+      --gold-soft: #EED58B;
+      --ivory: #F3EFE6;
+      --kraft: #C8A97E;
+      --ink: #12261F;
+      --muted-light: #B2C6BE;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #030C09;
+      color: var(--ivory);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      box-shadow: 0 20px 64px rgba(0, 0, 0, 0.7);
+      padding-bottom: 108px;
+    }
+    /* Real VK cover photo header with emerald vignette */
+    .cover-wrap {
+      position: relative;
+      height: 185px;
+      overflow: hidden;
+    }
+    .cover-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.72) saturate(1.1);
+    }
+    .cover-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,26,20,0.2) 0%, rgba(7,26,20,0.96) 100%);
+    }
+    .logo-medallion {
+      position: relative;
+      margin: -52px auto 10px;
+      width: 96px; height: 96px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #D4AF37, #F6E299, #9B7824);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      z-index: 2;
+    }
+    .logo-medallion img {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #0A2E23;
+    }
+    .hero-head {
+      text-align: center;
+      padding: 0 22px 22px;
+    }
+    .brand-kicker {
+      font-size: 11px;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: #fff;
+      margin: 6px 0 8px;
+    }
+    .hero-sub {
+      font-size: 13px;
+      color: var(--muted-light);
+    }
+    /* Signature Ivory Arch Sanctuary containing the live emerald-gold certificate */
+    .arch-section {
+      margin: 8px 16px 0;
+      background: var(--ivory);
+      color: var(--ink);
+      border-radius: 170px 170px 26px 26px;
+      padding: 34px 18px 24px;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+    }
+    .arch-caption {
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #6B7B74;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .cert-marble {
+      position: relative;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(212, 175, 55, 0.36), transparent 52%),
+        radial-gradient(circle at 12% 90%, rgba(13, 122, 87, 0.65), transparent 56%),
+        linear-gradient(135deg, #063A2B 0%, #0B6E4F 50%, #05291E 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.78);
+      border-radius: 18px;
+      padding: 20px 18px 18px;
+      color: #fff;
+      overflow: hidden;
+      box-shadow: 0 12px 26px rgba(6, 58, 43, 0.34);
+    }
+    .cert-marble::after {
+      content: "";
+      position: absolute;
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      border: 1px dashed rgba(212, 175, 55, 0.4);
+      right: -36px; bottom: -46px;
+      pointer-events: none;
+    }
+    .cert-script {
+      font-family: "Great Vibes", Georgia, serif;
+      font-size: 36px;
+      line-height: 1;
+      color: #fff;
+    }
+    .cert-sub {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(243, 239, 230, 0.85);
+      margin-bottom: 16px;
+    }
+    .cert-bottom {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      padding-top: 12px;
+    }
+    .cert-prog { font-size: 13px; font-weight: 600; }
+    .cert-who { font-size: 11px; color: var(--gold-soft); margin-top: 2px; }
+    .cert-price {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 28px; font-weight: 700; color: var(--gold-soft); line-height: 1; white-space: nowrap;
+    }
+    /* Interactive Ritual Tabs (unique layout for Elit SPA) */
+    .ritual-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 20px 0 14px;
+      background: #E7E0D3;
+      padding: 5px;
+      border-radius: 14px;
+    }
+    .rtab {
+      border: none;
+      background: transparent;
+      color: #485A53;
+      padding: 10px 6px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+    .rtab.active {
+      background: #0B6E4F;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(11, 110, 79, 0.25);
+    }
+    .ritual-detail {
+      background: #FFFFFF;
+      border: 1px solid #DFD7C8;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .rd-top {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      margin-bottom: 8px;
+    }
+    .rd-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 23px; font-weight: 700; color: var(--ink); line-height: 1.1;
+    }
+    .rd-price {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 24px; font-weight: 700; color: var(--emerald); white-space: nowrap;
+    }
+    .rd-desc { font-size: 13px; color: #52625B; margin-bottom: 12px; }
+    .rd-list {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 6px;
+      font-size: 12px; color: #2D4039;
+      padding-top: 10px;
+      border-top: 1px solid #EDE7DC;
+    }
+    .rd-list li::before { content: "✦ "; color: var(--gold); }
+    .kraft-strip {
+      margin-top: 14px;
+      background: #E8DAC3;
+      border: 1px dashed #A6865A;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .kraft-title { font-size: 12px; font-weight: 700; color: #4A3820; margin-bottom: 8px; }
+    .format-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .fmt-btn {
+      border: 1.5px solid #C5B08F; background: #FAF5EC; color: #4A3820;
+      padding: 9px 6px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .fmt-btn.active { background: #0B6E4F; color: #fff; border-color: #0B6E4F; }
+    .input {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1.5px solid #C5B08F; background: #fff; color: var(--ink); font-size: 13px; outline: none; font-family: inherit;
+    }
+    .footer-card {
+      margin: 18px 16px 0;
+      background: #0D261E;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 20px;
+      padding: 18px;
+      font-size: 13px;
+      color: var(--muted-light);
+    }
+    .footer-card strong { color: var(--gold-soft); }
+    .steps-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-bottom: 14px; padding-bottom: 14px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+      text-align: center;
+    }
+    .sbox-n {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 22px; font-weight: 700; color: var(--gold-soft); line-height: 1;
+    }
+    .sbox-t { font-size: 11px; color: var(--ivory); margin-top: 4px; }
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      background: rgba(7, 26, 20, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 12px 16px 16px; z-index: 20;
+    }
+    .cta-btn {
+      display: block; width: 100%; text-align: center;
+      background: linear-gradient(90deg, #C59B38 0%, #E8CF84 100%);
+      color: #071A14; text-decoration: none;
+      font-size: 14px; font-weight: 700; padding: 15px 18px; border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+    }
+    .cta-sub { text-align: center; font-size: 11px; color: var(--muted-light); margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="cover-wrap">
+      <img class="cover-img" src="cover.jpg" alt="Элит студия SPA" />
+      <div class="cover-overlay"></div>
+    </div>
+
+    <div class="logo-medallion">
+      <img src="logo.jpg" alt="Логотип Элит студия SPA" />
+    </div>
+
+    <header class="hero-head">
+      <div class="brand-kicker">Элит Студия Спа · Йошкар-Ола</div>
+      <h1>Подарите атмосферу восстановления</h1>
+      <p class="hero-sub">Именные СПА-сертификаты за 2 минуты · электронный или в крафт-конверте</p>
+    </header>
+
+    <main class="arch-section">
+      <div class="arch-caption">Предпросмотр вашего сертификата</div>
+
+      <div class="cert-marble">
+        <div class="cert-script">Gift certificate</div>
+        <div class="cert-sub">Подарочный сертификат · Элит студия спа</div>
+        <div class="cert-bottom">
+          <div>
+            <div class="cert-prog" id="previewName">СПА «Секрет Клеопатры»</div>
+            <div class="cert-who" id="previewWho">Электронный PDF в мессенджер</div>
+          </div>
+          <div class="cert-price" id="previewPrice">2 800 ₽</div>
+        </div>
+      </div>
+
+      <div class="ritual-tabs" role="tablist">
+        <button type="button" class="rtab" data-idx="0">Lomi Lomi<br>2 000 ₽</button>
+        <button type="button" class="rtab active" data-idx="1">Клеопатра ★<br>2 800 ₽</button>
+        <button type="button" class="rtab" data-idx="2">Для двоих<br>6 000 ₽</button>
+      </div>
+
+      <div class="ritual-detail" id="ritualDetail"></div>
+
+      <div class="kraft-strip">
+        <div class="kraft-title">Как оформить и вручить подарок</div>
+        <div class="format-toggle">
+          <button type="button" class="fmt-btn active" data-fmt="Электронный PDF в мессенджер">Электронный PDF</button>
+          <button type="button" class="fmt-btn" data-fmt="Бумажный в крафт-конверте с бечёвкой">Крафт-конверт</button>
+        </div>
+        <input id="recipient" class="input" type="text" placeholder="Имя получателя (например: для мамы)" />
+      </div>
+    </main>
+
+    <footer class="footer-card">
+      <div class="steps-row">
+        <div><div class="sbox-n">01</div><div class="sbox-t">Выбираете СПА-ритуал</div></div>
+        <div><div class="sbox-n">02</div><div class="sbox-t">Оформляем за 10 мин</div></div>
+        <div><div class="sbox-n">03</div><div class="sbox-t">Запись в любой день</div></div>
+      </div>
+      <div><strong>Элит студия SPA</strong> · ул. Красноармейская, 97</div>
+      <div style="margin-top:4px;">Ежедневно с 10:00 до 21:00 · +7 (927) 884-64-88</div>
+    </footer>
+  </div>
+
+  <div class="sticky-bar">
+    <a id="cta" class="cta-btn" href="#" target="_blank">Оформить сертификат — 2 800 ₽</a>
+    <div class="cta-sub">Откроется чат с администратором · быстрый ответ</div>
+  </div>
+
+  <script>
+    const phone = "79278846488";
+    const rituals = [
+      {
+        name: "Гавайский массаж Lomi Lomi",
+        price: "2 000 ₽",
+        desc: "Глубокое расслабление всего тела, снятие стресса и наполнение энергией.",
+        items: ["Длительность — 90 минут", "Атмосфера при свечах и аромамасла", "Свободный выбор даты после праздников"]
+      },
+      {
+        name: "СПА «Секрет Клеопатры»",
+        price: "2 800 ₽",
+        desc: "Наша самая популярная подарочная программа — 2 часа полного обновления.",
+        items: ["Прогрев в кедровой фитобочке", "Деликатное скрабирование тела", "Общий расслабляющий массаж (120 мин)"]
+      },
+      {
+        name: "Парное СПА «Dream»",
+        price: "6 000 ₽",
+        desc: "Романтический СПА-вечер для пары или подарок для двух подруг.",
+        items: ["Прогрев, уход и синхронный массаж вдвоём", "Приватная атмосфера при свечах", "Незабываемый вау-подарок на Новый год"]
+      }
+    ];
+
+    let currentIdx = 1;
+    let selectedFormat = "Электронный PDF в мессенджер";
+    const detailEl = document.getElementById("ritualDetail");
+    const previewName = document.getElementById("previewName");
+    const previewPrice = document.getElementById("previewPrice");
+    const previewWho = document.getElementById("previewWho");
+    const cta = document.getElementById("cta");
+    const recipientInput = document.getElementById("recipient");
+
+    function render() {
+      const r = rituals[currentIdx];
+      detailEl.innerHTML = `
+        <div class="rd-top">
+          <div class="rd-title">${r.name}</div>
+          <div class="rd-price">${r.price}</div>
+        </div>
+        <p class="rd-desc">${r.desc}</p>
+        <ul class="rd-list">${r.items.map(i => `<li>${i}</li>`).join("")}</ul>
+      `;
+      const who = recipientInput.value.trim();
+      previewName.textContent = r.name;
+      previewPrice.textContent = r.price;
+      previewWho.textContent = who ? `Для: ${who} · ${selectedFormat}` : selectedFormat;
+      cta.textContent = `Оформить сертификат — ${r.price}`;
+      const text = `Здравствуйте! Хочу оформить подарочный сертификат в Элит студию SPA:\n• Программа: ${r.name} (${r.price})\n• Формат: ${selectedFormat}${who ? `\n• Для кого: ${who}` : ""}`;
+      cta.href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    }
+
+    document.querySelectorAll(".rtab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".rtab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentIdx = Number(btn.dataset.idx);
+        render();
+      });
+    });
+
+    document.querySelectorAll(".fmt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".fmt-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedFormat = btn.dataset.fmt;
+        render();
+      });
+    });
+
+    recipientInput.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>

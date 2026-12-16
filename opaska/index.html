@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подарочный сертификат — ОПАСКА барбершоп | Йошкар-Ола</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Street-barber price-board + perforated voucher aesthetic for ОПАСКА */
+    :root {
+      --bg: #0D0D0D;
+      --surface: #171717;
+      --yellow: #E5E600;
+      --text: #FFFFFF;
+      --muted: #9A9A9A;
+      --border: #2B2B2B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #040404;
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      box-shadow: 0 16px 60px rgba(0, 0, 0, 0.85);
+      padding-bottom: 104px;
+    }
+    /* Classic barber-pole micro stripe at very top */
+    .barber-stripe {
+      height: 5px;
+      background: repeating-linear-gradient(
+        -55deg,
+        #C62828 0px, #C62828 12px,
+        #FFFFFF 12px, #FFFFFF 22px,
+        #1565C0 22px, #1565C0 34px,
+        #FFFFFF 34px, #FFFFFF 44px
+      );
+    }
+    .hero {
+      padding: 24px 20px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-lockup {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 20px;
+    }
+    .real-logo {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--yellow);
+      flex-shrink: 0;
+      background: #000;
+    }
+    .brand-title {
+      font-family: "Oswald", Impact, sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--yellow);
+      font-weight: 600;
+      margin-top: 4px;
+      letter-spacing: 0.6px;
+    }
+    .brand-addr {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    /* Perforated barbershop voucher ticket */
+    .ticket {
+      position: relative;
+      background: #141414;
+      border: 2px solid var(--yellow);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .ticket-top {
+      padding: 16px 18px 14px;
+      background: linear-gradient(135deg, #1B1B10 0%, #141414 100%);
+    }
+    .ticket-kicker {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: "Oswald", sans-serif;
+      font-size: 11px; letter-spacing: 2px; color: var(--yellow);
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .ticket-name {
+      font-family: "Oswald", sans-serif;
+      font-size: 26px; line-height: 1.08; text-transform: uppercase; color: #fff;
+    }
+    .ticket-who { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .ticket-tear {
+      position: relative;
+      height: 18px;
+      display: flex; align-items: center;
+    }
+    .ticket-tear::before, .ticket-tear::after {
+      content: "";
+      position: absolute;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--yellow);
+    }
+    .ticket-tear::before { left: -11px; }
+    .ticket-tear::after { right: -11px; }
+    .ticket-dash {
+      width: 100%;
+      border-top: 2px dashed rgba(229, 230, 0, 0.45);
+    }
+    .ticket-stub {
+      padding: 10px 18px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .stub-code {
+      font-family: monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+    .stub-price {
+      font-family: "Oswald", sans-serif;
+      font-size: 28px; font-weight: 700; color: var(--yellow); line-height: 1;
+    }
+    /* Authentic VK price-board table rows */
+    .board {
+      padding: 22px 20px 0;
+    }
+    .board-header {
+      background: var(--yellow);
+      color: #0D0D0D;
+      font-family: "Oswald", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      display: flex; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .price-item {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      padding: 14px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .price-item.selected {
+      border-color: var(--yellow);
+      background: #1D1D12;
+    }
+    .pi-line {
+      display: flex; align-items: baseline; gap: 8px;
+    }
+    .pi-name {
+      font-family: "Oswald", sans-serif;
+      font-size: 18px; text-transform: uppercase; letter-spacing: 0.4px; color: #fff;
+    }
+    .pi-hit {
+      background: var(--yellow); color: #0D0D0D;
+      font-size: 10px; font-weight: 800; padding: 2px 6px; text-transform: uppercase;
+      vertical-align: middle; margin-left: 6px;
+    }
+    .pi-dots {
+      flex: 1;
+      border-bottom: 1.5px dotted #4A4A4A;
+      margin-bottom: 4px;
+    }
+    .pi-price {
+      font-family: "Oswald", sans-serif;
+      font-size: 22px; font-weight: 700; color: var(--yellow); white-space: nowrap;
+    }
+    .pi-desc { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .options-box {
+      margin: 18px 20px 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px;
+    }
+    .opt-title {
+      font-family: "Oswald", sans-serif;
+      font-size: 14px; letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--yellow); margin-bottom: 10px;
+    }
+    .format-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .fmt-btn {
+      border: 1.5px solid var(--border); background: #0D0D0D; color: var(--muted);
+      padding: 10px 8px; font-size: 12px; font-weight: 700; text-transform: uppercase;
+      cursor: pointer; font-family: "Oswald", sans-serif; letter-spacing: 0.8px;
+    }
+    .fmt-btn.active { background: var(--yellow); color: #0D0D0D; border-color: var(--yellow); }
+    .input {
+      width: 100%; padding: 11px 12px;
+      border: 1.5px solid var(--border); background: #0D0D0D;
+      color: #fff; font-size: 13px; outline: none; font-family: inherit;
+    }
+    .input:focus { border-color: var(--yellow); }
+    .footer-info {
+      padding: 20px 20px 0;
+      font-size: 12px; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .footer-info strong { color: #fff; }
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      background: rgba(13, 13, 13, 0.96); backdrop-filter: blur(10px);
+      border-top: 2px solid var(--yellow); padding: 12px 20px 16px; z-index: 20;
+    }
+    .cta-btn {
+      display: block; width: 100%; text-align: center;
+      background: var(--yellow); color: #0D0D0D; text-decoration: none;
+      font-family: "Oswald", sans-serif;
+      font-size: 19px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      padding: 13px 18px;
+    }
+    .cta-sub { text-align: center; font-size: 11px; color: var(--muted); margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="barber-stripe"></div>
+
+    <header class="hero">
+      <div class="brand-lockup">
+        <img class="real-logo" src="logo.jpg" alt="Логотип Барбершоп Опаска" />
+        <div>
+          <div class="brand-title">ОПАСКА</div>
+          <div class="brand-sub">ПОДАРОЧНЫЕ СЕРТИФИКАТЫ</div>
+          <div class="brand-addr">Йошкар-Ола · б-р Победы, 2 · 10:00–21:00</div>
+        </div>
+      </div>
+
+      <div class="ticket">
+        <div class="ticket-top">
+          <div class="ticket-kicker">
+            <span>VIP VOUCHER · ОПАСКА</span>
+            <span>YCLIENTS 24/7</span>
+          </div>
+          <div class="ticket-name" id="previewName">Стрижка + борода</div>
+          <div class="ticket-who" id="previewWho">Электронный в мессенджер</div>
+        </div>
+        <div class="ticket-tear"><div class="ticket-dash"></div></div>
+        <div class="ticket-stub">
+          <span class="stub-code">NO. 2026-OPASKA</span>
+          <span class="stub-price" id="previewPrice">2 000 ₽</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="board">
+      <div class="board-header">
+        <span>Выбор сертификата</span>
+        <span>Нажмите</span>
+      </div>
+
+      <div class="price-item" data-name="Мужская стрижка" data-price="1 300 ₽">
+        <div class="pi-line">
+          <span class="pi-name">Мужская стрижка</span>
+          <span class="pi-dots"></span>
+          <span class="pi-price">1 300 ₽</span>
+        </div>
+        <p class="pi-desc">Стрижка от мастера, мытьё головы и укладка. Точный подарок другу или коллеге.</p>
+      </div>
+
+      <div class="price-item selected" data-name="Стрижка + борода" data-price="2 000 ₽">
+        <div class="pi-line">
+          <span class="pi-name">Стрижка + борода <span class="pi-hit">Хит</span></span>
+          <span class="pi-dots"></span>
+          <span class="pi-price">2 000 ₽</span>
+        </div>
+        <p class="pi-desc">Полное обновление образа: мужская стрижка + оформление бороды.</p>
+      </div>
+
+      <div class="price-item" data-name="Абонемент 3 визита" data-price="5 400 ₽">
+        <div class="pi-line">
+          <span class="pi-name">Абонемент 3 визита</span>
+          <span class="pi-dots"></span>
+          <span class="pi-price">5 400 ₽</span>
+        </div>
+        <p class="pi-desc">Три комплекса «стрижка + борода» с выгодой 600 ₽ — стиль закрыт на 3 месяца.</p>
+      </div>
+    </section>
+
+    <section class="options-box">
+      <div class="opt-title">Формат и имя получателя</div>
+      <div class="format-toggle">
+        <button type="button" class="fmt-btn active" data-fmt="Электронный в мессенджер">Электронный</button>
+        <button type="button" class="fmt-btn" data-fmt="Бумажный на б-ре Победы, 2">Бумажный</button>
+      </div>
+      <input id="recipient" class="input" type="text" placeholder="Для кого? (необязательно)" />
+    </section>
+
+    <footer class="footer-info">
+      <div><strong>ОПАСКА</strong> · б-р Победы, 2</div>
+      <div>+7 (969) 627-33-77</div>
+    </footer>
+  </div>
+
+  <div class="sticky-bar">
+    <a id="cta" class="cta-btn" href="#" target="_blank">Забрать сертификат — 2 000 ₽</a>
+    <div class="cta-sub">Оформление за 5 минут в WhatsApp · онлайн-запись 24/7</div>
+  </div>
+
+  <script>
+    const phone = "79696273377";
+    let selectedName = "Стрижка + борода";
+    let selectedPrice = "2 000 ₽";
+    let selectedFormat = "Электронный в мессенджер";
+    const cta = document.getElementById("cta");
+    const recipientInput = document.getElementById("recipient");
+    const previewName = document.getElementById("previewName");
+    const previewPrice = document.getElementById("previewPrice");
+    const previewWho = document.getElementById("previewWho");
+
+    function updateUI() {
+      const who = recipientInput.value.trim();
+      previewName.textContent = selectedName;
+      previewPrice.textContent = selectedPrice;
+      previewWho.textContent = who ? `Для: ${who} · ${selectedFormat}` : selectedFormat;
+      cta.textContent = `Забрать сертификат — ${selectedPrice}`;
+      const text = `Привет! Хочу оформить подарочный сертификат в барбершоп «Опаска»:\n• Вариант: ${selectedName} (${selectedPrice})\n• Формат: ${selectedFormat}${who ? `\n• Для кого: ${who}` : ""}`;
+      cta.href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    }
+
+    document.querySelectorAll(".price-item").forEach(el => {
+      el.addEventListener("click", () => {
+        document.querySelectorAll(".price-item").forEach(p => p.classList.remove("selected"));
+        el.classList.add("selected");
+        selectedName = el.dataset.name;
+        selectedPrice = el.dataset.price;
+        updateUI();
+      });
+    });
+
+    document.querySelectorAll(".fmt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".fmt-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedFormat = btn.dataset.fmt;
+        updateUI();
+      });
+    });
+
+    recipientInput.addEventListener("input", updateUI);
+    updateUI();
+  </script>
+</body>
+</html>

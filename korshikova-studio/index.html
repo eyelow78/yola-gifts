@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подарочная карта — MKYOSTUDIO | Студия красоты Коршиковой Марины</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* High-fashion dark-chic Vogue lookbook layout for MKYOSTUDIO */
+    :root {
+      --bg: #0A0A0A;
+      --surface: #131313;
+      --gold: #D4AF37;
+      --gold-soft: #C9B253;
+      --text: #FFFFFF;
+      --muted: #9B9BA1;
+      --hairline: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #020202;
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      box-shadow: 0 20px 64px rgba(0, 0, 0, 0.85);
+      padding-bottom: 106px;
+    }
+    /* Real VK cover banner with sleek dark editorial fade */
+    .cover-hero {
+      position: relative;
+      height: 195px;
+      overflow: hidden;
+    }
+    .cover-hero img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.86) contrast(1.06);
+    }
+    .cover-fade {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10,10,10,0.08) 0%, rgba(10,10,10,0.98) 100%);
+    }
+    .logo-float {
+      position: relative;
+      margin: -46px auto 12px;
+      width: 86px; height: 86px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 2px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      z-index: 2;
+    }
+    .logo-float img {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-copy {
+      text-align: center;
+      padding: 0 22px 20px;
+    }
+    .kicker {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+    .hero-copy p { font-size: 12px; color: var(--muted); }
+    /* Sleek metallic black-and-gold VIP plastic gift card */
+    .vip-wrap {
+      padding: 4px 20px 0;
+    }
+    .vip-card {
+      position: relative;
+      aspect-ratio: 1.62 / 1;
+      border-radius: 18px;
+      padding: 20px 22px;
+      background:
+        linear-gradient(125deg, rgba(212,175,55,0.22) 0%, transparent 40%, rgba(255,255,255,0.06) 60%, rgba(212,175,55,0.16) 100%),
+        linear-gradient(145deg, #191919 0%, #0D0D0D 100%);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .vip-top {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .vip-brand {
+      font-size: 11px; font-weight: 300; letter-spacing: 4px; text-transform: uppercase; color: #fff;
+    }
+    .vip-tag {
+      font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 3px 8px; border-radius: 999px;
+    }
+    .vip-mid {
+      margin: auto 0;
+    }
+    .vip-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 25px; font-weight: 500; line-height: 1.1; color: #fff;
+    }
+    .vip-who { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .vip-bot {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 10px;
+    }
+    .vip-meta { font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+    .vip-price {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 30px; font-weight: 600; color: var(--gold); line-height: 1;
+    }
+    /* Editorial numbered lookbook catalog (01 / 02 / 03) */
+    .catalog {
+      padding: 26px 20px 0;
+    }
+    .cat-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 4px;
+    }
+    .cat-title {
+      font-size: 11px; letter-spacing: 2.6px; text-transform: uppercase; color: var(--gold-soft); font-weight: 500;
+    }
+    .cat-hint { font-size: 11px; color: var(--muted); }
+    .cat-row {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      padding: 18px 12px;
+      margin: 0 -12px;
+      border-bottom: 1px solid var(--hairline);
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .cat-row.selected {
+      background: linear-gradient(90deg, rgba(212,175,55,0.12) 0%, rgba(255,255,255,0.03) 100%);
+      border-bottom-color: var(--gold);
+    }
+    .cat-num {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 26px; font-style: italic; color: var(--muted); line-height: 1;
+    }
+    .cat-row.selected .cat-num { color: var(--gold); }
+    .cat-name { font-size: 15px; font-weight: 500; color: #fff; margin-bottom: 4px; }
+    .cat-pill {
+      display: inline-block;
+      font-size: 9px; letter-spacing: 1px; text-transform: uppercase;
+      background: var(--gold); color: #0A0A0A; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle;
+    }
+    .cat-desc { font-size: 12px; color: var(--muted); }
+    .cat-price {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 23px; font-weight: 600; color: var(--gold-soft); white-space: nowrap; line-height: 1;
+    }
+    .personal-block {
+      padding: 22px 20px 0;
+    }
+    .seg-bar {
+      display: grid; grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 3px;
+      margin-bottom: 12px;
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 9px 8px; border-radius: 999px;
+      font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase;
+      cursor: pointer; font-family: inherit;
+    }
+    .seg-btn.active { background: #FFFFFF; color: #0A0A0A; font-weight: 600; }
+    .input {
+      width: 100%; padding: 12px 16px; border-radius: 999px;
+      border: 1px solid var(--hairline); background: var(--surface);
+      color: #fff; font-size: 13px; outline: none; font-family: inherit;
+    }
+    .input:focus { border-color: var(--gold); }
+    .studio-foot {
+      padding: 24px 20px 0;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .studio-foot strong { color: #fff; font-weight: 500; letter-spacing: 1px; }
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      background: rgba(10, 10, 10, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--hairline);
+      padding: 12px 20px 16px; z-index: 20;
+    }
+    .cta-btn {
+      display: block; width: 100%; text-align: center;
+      background: #FFFFFF; color: #0A0A0A; text-decoration: none;
+      font-size: 13px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase;
+      padding: 15px 18px; border-radius: 999px;
+    }
+    .cta-sub { text-align: center; font-size: 11px; color: var(--muted); margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="cover-hero">
+      <img src="cover.jpg" alt="MKYOSTUDIO — студия красоты Коршиковой Марины" />
+      <div class="cover-fade"></div>
+    </div>
+
+    <div class="logo-float">
+      <img src="logo.jpg" alt="Логотип MK" />
+    </div>
+
+    <header class="hero-copy">
+      <div class="kicker">MKYOSTUDIO · Йошкар-Ола</div>
+      <h1>Подарочная карта студии</h1>
+      <p>Маникюр · педикюр · ДИП-система · брови · ресницы · укладки</p>
+    </header>
+
+    <section class="vip-wrap">
+      <div class="vip-card">
+        <div class="vip-top">
+          <span class="vip-brand">MKYOSTUDIO</span>
+          <span class="vip-tag">Gift Card</span>
+        </div>
+        <div class="vip-mid">
+          <div class="vip-name" id="previewName">Бьюти-комплекс «Макси»</div>
+          <div class="vip-who" id="previewWho">Электронная карта в WhatsApp / Telegram</div>
+        </div>
+        <div class="vip-bot">
+          <span class="vip-meta">ул. Дружбы, 77</span>
+          <span class="vip-price" id="previewPrice">3 500 ₽</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog">
+      <div class="cat-header">
+        <span class="cat-title">Коллекция номиналов</span>
+        <span class="cat-hint">Выберите 1 вариант</span>
+      </div>
+
+      <div class="cat-row" data-name="Идеальный маникюр (или ДИП-система)" data-price="2 200 ₽">
+        <div class="cat-num">01</div>
+        <div>
+          <div class="cat-name">Идеальный маникюр</div>
+          <div class="cat-desc">Покрытие с укреплением или безламповая ДИП-система на выбор гостя.</div>
+        </div>
+        <div class="cat-price">2 200 ₽</div>
+      </div>
+
+      <div class="cat-row selected" data-name="Бьюти-комплекс «Макси»" data-price="3 500 ₽">
+        <div class="cat-num">02</div>
+        <div>
+          <div class="cat-name">Комплекс «Макси» <span class="cat-pill">Хит</span></div>
+          <div class="cat-desc">Полный уход за один визит: ногти + брови или ламинирование ресниц.</div>
+        </div>
+        <div class="cat-price">3 500 ₽</div>
+      </div>
+
+      <div class="cat-row" data-name="Бьюти-депозит 5 000 ₽" data-price="5 000 ₽">
+        <div class="cat-num">03</div>
+        <div>
+          <div class="cat-name">Бьюти-депозит</div>
+          <div class="cat-desc">Свободный номинал на любые услуги студии. Можно тратить частями.</div>
+        </div>
+        <div class="cat-price">5 000 ₽</div>
+      </div>
+    </section>
+
+    <section class="personal-block">
+      <div class="seg-bar">
+        <button type="button" class="seg-btn active" data-fmt="Электронная карта в WhatsApp / Telegram">Электронная</button>
+        <button type="button" class="seg-btn" data-fmt="Фирменная карта в студии на Дружбы, 77">Фирменная карта</button>
+      </div>
+      <input id="recipient" class="input" type="text" placeholder="Имя получателя (необязательно)" />
+    </section>
+
+    <footer class="studio-foot">
+      <strong>MKYOSTUDIO · Студия красоты Коршиковой Марины</strong><br>
+      Йошкар-Ола, ул. Дружбы, 77 (вход со стороны ул. Транспортной)<br>
+      +7 (917) 708-19-91 · WhatsApp / Telegram
+    </footer>
+  </div>
+
+  <div class="sticky-bar">
+    <a id="cta" class="cta-btn" href="#" target="_blank">Оформить карту · 3 500 ₽</a>
+    <div class="cta-sub">Откроется чат с администратором · оформление за 5 минут</div>
+  </div>
+
+  <script>
+    const phone = "79177081991";
+    let selectedName = "Бьюти-комплекс «Макси»";
+    let selectedPrice = "3 500 ₽";
+    let selectedFormat = "Электронная карта в WhatsApp / Telegram";
+    const cta = document.getElementById("cta");
+    const recipientInput = document.getElementById("recipient");
+    const previewName = document.getElementById("previewName");
+    const previewPrice = document.getElementById("previewPrice");
+    const previewWho = document.getElementById("previewWho");
+
+    function updateUI() {
+      const who = recipientInput.value.trim();
+      previewName.textContent = selectedName;
+      previewPrice.textContent = selectedPrice;
+      previewWho.textContent = who ? `Для: ${who} · ${selectedFormat}` : selectedFormat;
+      cta.textContent = `Оформить карту · ${selectedPrice}`;
+      const text = `Здравствуйте! Хочу оформить подарочную карту в MKYOSTUDIO:\n• Вариант: ${selectedName} (${selectedPrice})\n• Формат: ${selectedFormat}${who ? `\n• Для кого: ${who}` : ""}`;
+      cta.href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    }
+
+    document.querySelectorAll(".cat-row").forEach(el => {
+      el.addEventListener("click", () => {
+        document.querySelectorAll(".cat-row").forEach(r => r.classList.remove("selected"));
+        el.classList.add("selected");
+        selectedName = el.dataset.name;
+        selectedPrice = el.dataset.price;
+        updateUI();
+      });
+    });
+
+    document.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedFormat = btn.dataset.fmt;
+        updateUI();
+      });
+    });
+
+    recipientInput.addEventListener("input", updateUI);
+    updateUI();
+  </script>
+</body>
+</html>

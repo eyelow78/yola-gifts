@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подарочный сертификат — МАГИЯ РУК | Salon &amp; SPA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Editorial Nordic-Organic Wellness layout for Магия Рук */
+    :root {
+      --bg: #F4F1EA;
+      --linen: #E8E2D5;
+      --surface: #FCFBF8;
+      --olive-dark: #2E352B;
+      --olive: #4A5440;
+      --sage: #6E7A5E;
+      --hairline: #D5CCB9;
+      --muted: #6C7265;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #E2DBD0;
+      color: var(--olive-dark);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      box-shadow: 0 12px 48px rgba(46, 53, 43, 0.12);
+      padding-bottom: 104px;
+    }
+    /* Magazine masthead with real logo */
+    .masthead {
+      padding: 22px 22px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .mast-left {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .real-logo {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--hairline);
+      background: #F4F1EA;
+    }
+    .mast-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .mast-sub {
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-top: 3px;
+    }
+    .mast-city {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+    }
+    /* Editorial framed cover photo */
+    .photo-block {
+      padding: 20px 22px 0;
+    }
+    .photo-frame {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      height: 175px;
+    }
+    .photo-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      display: block;
+    }
+    .photo-caption {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 10px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--olive);
+    }
+    .photo-caption span {
+      font-family: "Inter", sans-serif;
+      font-style: normal;
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+    .intro {
+      padding: 20px 22px 18px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 33px;
+      font-weight: 500;
+      line-height: 1.08;
+      color: var(--olive-dark);
+      margin-bottom: 8px;
+    }
+    .intro p { font-size: 13px; color: var(--muted); }
+    /* Editorial hairline radio list (unique calm layout) */
+    .menu-section {
+      padding: 6px 22px 0;
+    }
+    .menu-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sage);
+      padding: 16px 0 8px;
+      font-weight: 600;
+    }
+    .menu-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 14px;
+      margin: 0 -14px;
+      border-top: 1px solid var(--hairline);
+      cursor: pointer;
+      transition: background 0.16s ease;
+      border-radius: 14px;
+    }
+    .menu-row:last-child { border-bottom: 1px solid var(--hairline); }
+    .menu-row.selected {
+      background: var(--surface);
+      border-color: transparent;
+      box-shadow: 0 6px 20px rgba(46, 53, 43, 0.07);
+    }
+    .radio-dot {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--sage);
+      margin-top: 3px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .menu-row.selected .radio-dot {
+      border-color: var(--olive-dark);
+      background: var(--olive-dark);
+    }
+    .menu-row.selected .radio-dot::after {
+      content: ""; width: 7px; height: 7px; border-radius: 50%; background: #F4F1EA;
+    }
+    .mr-body { flex: 1; }
+    .mr-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .mr-title { font-size: 15px; font-weight: 600; color: var(--olive-dark); }
+    .mr-badge {
+      display: inline-block;
+      font-size: 9px; letter-spacing: 1px; text-transform: uppercase;
+      background: var(--linen); color: var(--olive);
+      padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle;
+    }
+    .mr-price {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 24px; font-weight: 600; color: var(--olive); white-space: nowrap; line-height: 1;
+    }
+    .mr-desc { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    /* Envelope-tucked certificate preview */
+    .envelope-wrap {
+      padding: 22px 22px 0;
+    }
+    .envelope-card {
+      background: var(--olive-dark);
+      color: #F4F1EA;
+      border-radius: 20px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .envelope-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(232, 226, 213, 0.25);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+    .env-top {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px;
+    }
+    .env-kicker {
+      font-size: 9px; letter-spacing: 2.6px; text-transform: uppercase; color: #C5CCB9;
+    }
+    .env-mini-logo {
+      width: 30px; height: 30px; border-radius: 50%; object-fit: cover; opacity: 0.92;
+    }
+    .env-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 25px; line-height: 1.12; color: #F4F1EA;
+    }
+    .env-bottom {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
+      margin-top: 14px;
+    }
+    .env-who { font-size: 11px; color: #C5CCB9; }
+    .env-price {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 30px; font-weight: 500; color: #E8E2D5; line-height: 1; white-space: nowrap;
+    }
+    .personalize {
+      padding: 18px 22px 0;
+    }
+    .format-pills {
+      display: flex; gap: 8px; margin-bottom: 10px;
+    }
+    .fpill {
+      flex: 1;
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--olive-dark);
+      padding: 10px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .fpill.active {
+      background: var(--olive-dark);
+      color: #F4F1EA;
+      border-color: var(--olive-dark);
+    }
+    .input {
+      width: 100%; padding: 12px 16px; border-radius: 999px;
+      border: 1px solid var(--hairline); background: var(--surface);
+      color: var(--olive-dark); font-size: 13px; outline: none; font-family: inherit;
+    }
+    .input:focus { border-color: var(--olive); }
+    .foot-note {
+      padding: 22px 22px 0;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.65;
+    }
+    .foot-note strong { color: var(--olive-dark); font-weight: 600; }
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      background: rgba(244, 241, 234, 0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--hairline);
+      padding: 12px 20px 16px; z-index: 20;
+    }
+    .cta-btn {
+      display: block; width: 100%; text-align: center;
+      background: var(--olive-dark); color: #F4F1EA; text-decoration: none;
+      font-size: 14px; font-weight: 500; letter-spacing: 0.5px;
+      padding: 15px 18px; border-radius: 999px;
+    }
+    .cta-sub { text-align: center; font-size: 11px; color: var(--muted); margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="masthead">
+      <div class="mast-left">
+        <img class="real-logo" src="logo.jpg" alt="Логотип Магия Рук" />
+        <div>
+          <div class="mast-name">Магия Рук</div>
+          <div class="mast-sub">Salon &amp; SPA</div>
+        </div>
+      </div>
+      <div class="mast-city">Йошкар-Ола<br>ул. Зарубина, 42</div>
+    </header>
+
+    <div class="photo-block">
+      <div class="photo-frame">
+        <img src="cover.jpg" alt="Магия Рук — Время выдохнуть" />
+      </div>
+      <div class="photo-caption">
+        Красота в гармонии с собой
+        <span>Подарочные сертификаты</span>
+      </div>
+    </div>
+
+    <section class="intro">
+      <h1>Подарите время выдохнуть</h1>
+      <p>Электронный сертификат придёт в Telegram или WhatsApp за 10 минут. Бумажный можно забрать в студии.</p>
+    </section>
+
+    <section class="menu-section">
+      <div class="menu-label">Выберите вариант подарка</div>
+
+      <div class="menu-row" data-name="Миофасциальный массаж лица и головы" data-price="1 700 ₽">
+        <div class="radio-dot"></div>
+        <div class="mr-body">
+          <div class="mr-top">
+            <div class="mr-title">Массаж лица и головы</div>
+            <div class="mr-price">1 700 ₽</div>
+          </div>
+          <p class="mr-desc">Снимает зажимы, освежает цвет лица и дарит глубокое спокойствие с первого сеанса.</p>
+        </div>
+      </div>
+
+      <div class="menu-row selected" data-name="Пакет «3 сеанса LPG-массажа»" data-price="3 600 ₽">
+        <div class="radio-dot"></div>
+        <div class="mr-body">
+          <div class="mr-top">
+            <div class="mr-title">3 сеанса LPG <span class="mr-badge">хит</span></div>
+            <div class="mr-price">3 600 ₽</div>
+          </div>
+          <p class="mr-desc">Лёгкость в теле, тонус кожи и мягкое восстановление после новогодних праздников.</p>
+        </div>
+      </div>
+
+      <div class="menu-row" data-name="Депозит «Гармония и уход»" data-price="5 000 ₽">
+        <div class="radio-dot"></div>
+        <div class="mr-body">
+          <div class="mr-top">
+            <div class="mr-title">Депозит «Гармония»</div>
+            <div class="mr-price">5 000 ₽</div>
+          </div>
+          <p class="mr-desc">Свободный выбор любых процедур: массаж, LPG, чистка лица или SPA-уход частями.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="envelope-wrap">
+      <div class="envelope-card">
+        <div class="env-top">
+          <span class="env-kicker">Подарочный сертификат · Магия Рук</span>
+          <img class="env-mini-logo" src="logo.jpg" alt="" />
+        </div>
+        <div class="env-title" id="previewName">Пакет «3 сеанса LPG-массажа»</div>
+        <div class="env-bottom">
+          <div class="env-who" id="previewWho">Электронный · в Telegram / WhatsApp</div>
+          <div class="env-price" id="previewPrice">3 600 ₽</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="personalize">
+      <div class="format-pills">
+        <button type="button" class="fpill active" data-fmt="Электронный · в Telegram / WhatsApp">Электронный</button>
+        <button type="button" class="fpill" data-fmt="Бумажный · заберу на Зарубина, 42">Бумажный</button>
+      </div>
+      <input id="recipient" class="input" type="text" placeholder="Кому подпишем сертификат? (необязательно)" />
+    </section>
+
+    <footer class="foot-note">
+      <strong>МАГИЯ РУК · Массаж · Косметология · SPA</strong><br>
+      Йошкар-Ола, ул. Зарубина, 42 (цокольный этаж, вход со двора)<br>
+      +7 (987) 722-34-04 · WhatsApp / Telegram
+    </footer>
+  </div>
+
+  <div class="sticky-bar">
+    <a id="cta" class="cta-btn" href="#" target="_blank">Оформить сертификат · 3 600 ₽</a>
+    <div class="cta-sub">Откроется WhatsApp студии · оформление за 10 минут</div>
+  </div>
+
+  <script>
+    const phone = "79877223404";
+    let selectedName = "Пакет «3 сеанса LPG-массажа»";
+    let selectedPrice = "3 600 ₽";
+    let selectedFormat = "Электронный · в Telegram / WhatsApp";
+    const cta = document.getElementById("cta");
+    const recipientInput = document.getElementById("recipient");
+    const previewName = document.getElementById("previewName");
+    const previewPrice = document.getElementById("previewPrice");
+    const previewWho = document.getElementById("previewWho");
+
+    function updateUI() {
+      const who = recipientInput.value.trim();
+      previewName.textContent = selectedName;
+      previewPrice.textContent = selectedPrice;
+      previewWho.textContent = who ? `Для: ${who} · ${selectedFormat}` : selectedFormat;
+      cta.textContent = `Оформить сертификат · ${selectedPrice}`;
+      const text = `Здравствуйте! Хочу оформить подарочный сертификат в студию «Магия Рук»:\n• Вариант: ${selectedName} (${selectedPrice})\n• Формат: ${selectedFormat}${who ? `\n• Для кого: ${who}` : ""}`;
+      cta.href = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    }
+
+    document.querySelectorAll(".menu-row").forEach(el => {
+      el.addEventListener("click", () => {
+        document.querySelectorAll(".menu-row").forEach(r => r.classList.remove("selected"));
+        el.classList.add("selected");
+        selectedName = el.dataset.name;
+        selectedPrice = el.dataset.price;
+        updateUI();
+      });
+    });
+
+    document.querySelectorAll(".fpill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".fpill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedFormat = btn.dataset.fmt;
+        updateUI();
+      });
+    });
+
+    recipientInput.addEventListener("input", updateUI);
+    updateUI();
+  </script>
+</body>
+</html>
