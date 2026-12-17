@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подарочный сертификат — Студия «Брусника» | Йошкар-Ола</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF6F3;
+      --white: #FFFFFF;
+      --berry: #9B263B;
+      --berry-dark: #74192A;
+      --berry-soft: #F7E6E9;
+      --sage: #425B50;
+      --ink: #24191D;
+      --muted: #76646A;
+      --border: #EAE0DC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #EFE7E3;
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg);
+      min-height: 100vh;
+      box-shadow: 0 22px 60px rgba(36, 25, 29, 0.12);
+      padding-bottom: 112px;
+    }
+    .hero {
+      padding: 28px 22px 22px;
+      text-align: center;
+      background: linear-gradient(180deg, #FFFDFB 0%, #FAF6F3 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .berry-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--berry-soft);
+      color: var(--berry);
+      padding: 6px 13px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .berry-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--berry);
+    }
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 35px;
+      font-weight: 700;
+      line-height: 1.06;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .hero-sub {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .section { padding: 18px 16px 0; }
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      margin-bottom: 9px;
+    }
+    /* Crisp Nordic Berry Certificate */
+    .cert {
+      position: relative;
+      border-radius: 22px;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(255, 212, 220, 0.25), transparent 45%),
+        linear-gradient(135deg, #8B2034 0%, #A92D44 55%, #651423 100%);
+      color: #FFFDFC;
+      box-shadow: 0 14px 32px rgba(139, 32, 52, 0.26);
+      overflow: hidden;
+    }
+    .cert-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.88;
+      margin-bottom: 14px;
+    }
+    .cert-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.05;
+      margin-bottom: 4px;
+    }
+    .cert-branch {
+      font-size: 11.5px;
+      opacity: 0.88;
+      margin-bottom: 16px;
+    }
+    .cert-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    .cert-prog { font-size: 13px; font-weight: 600; }
+    .cert-who { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+    .cert-price {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    /* Branch pills */
+    .branches {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .branch-btn {
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 9px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.16s ease;
+    }
+    .branch-btn.active {
+      border-color: var(--berry);
+      background: var(--berry-soft);
+      color: var(--berry-dark);
+    }
+    /* Service cards */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card {
+      width: 100%;
+      text-align: left;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 16px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink);
+      transition: 0.18s ease;
+    }
+    .card.active {
+      border-color: var(--berry);
+      box-shadow: 0 10px 24px rgba(155, 38, 59, 0.12);
+    }
+    .c-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .c-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .c-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--berry-soft);
+      color: var(--berry);
+    }
+    .c-price {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--berry);
+      white-space: nowrap;
+    }
+    .c-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .c-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--sage);
+      font-weight: 600;
+    }
+    .c-meta span {
+      background: #EEF3F0;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .fmt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .fmt-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 9px 8px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .fmt-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    .input:focus { border-color: var(--berry); }
+    .footer {
+      margin: 18px 16px 0;
+      background: #F2EAE6;
+      border-radius: 16px;
+      padding: 15px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer strong { color: var(--ink); }
+    .sticky {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(250, 246, 243, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px 16px;
+      z-index: 20;
+    }
+    .cta {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--berry) 0%, var(--berry-dark) 100%);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 15px 16px;
+      border-radius: 14px;
+      box-shadow: 0 8px 22px rgba(155, 38, 59, 0.25);
+    }
+    .cta-sub {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="berry-badge"><span class="berry-dot"></span>Студия «Брусника» · 3 филиала</div>
+      <h1>Подарите сияние и бережный уход</h1>
+      <p class="hero-sub">Авторский лифтинг-массаж лица и эстетическая косметология в Йошкар-Оле · сертификат за 2 минуты</p>
+    </header>
+
+    <section class="section">
+      <div class="cert">
+        <div class="cert-top">
+          <span>Эстетика лица · Брусника</span>
+          <span>Йошкар-Ола</span>
+        </div>
+        <div class="cert-title">Подарочный сертификат</div>
+        <div class="cert-branch" id="previewBranch">Любой из 3 филиалов студии</div>
+        <div class="cert-bottom">
+          <div>
+            <div class="cert-prog" id="previewName">Программа «Мгновенное совершенство»</div>
+            <div class="cert-who" id="previewWho">Электронный сертификат в мессенджер</div>
+          </div>
+          <div class="cert-price" id="previewPrice">1 990 ₽</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="label">Удобный филиал (или любой)</div>
+      <div class="branches">
+        <button type="button" class="branch-btn active" data-branch="Любой из 3 филиалов">Любой</button>
+        <button type="button" class="branch-btn" data-branch="ул. Димитрова, 66">Димитрова, 66</button>
+        <button type="button" class="branch-btn" data-branch="б-р Ураева, 4 / Зелёная, 1г">Ураева / Зелёная</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="label">Выберите программу ухода</div>
+      <div class="cards">
+        <button type="button" class="card" data-name="Авторский лифтинг-массаж лица" data-price="1 590 ₽">
+          <div class="c-top">
+            <div><div class="c-name">Лифтинг-массаж лица</div></div>
+            <div class="c-price">1 590 ₽</div>
+          </div>
+          <p class="c-desc">Глубокая проработка лица, шеи и зоны декольте + уходовая маска по типу кожи.</p>
+          <div class="c-meta"><span>60 минут</span><span>Снятие отёков и спазмов</span></div>
+        </button>
+
+        <button type="button" class="card active" data-name="Программа «Мгновенное совершенство»" data-price="1 990 ₽">
+          <div class="c-top">
+            <div>
+              <div class="c-name">«Мгновенное совершенство»</div>
+              <span class="c-badge">Хит подарков</span>
+            </div>
+            <div class="c-price">1 990 ₽</div>
+          </div>
+          <p class="c-desc">Полный ритуал преображения: бережное очищение, авторский лифтинг-массаж, морская сыворотка и гиалуроновая маска.</p>
+          <div class="c-meta"><span>90 минут</span><span>Видимый эффект с 1 визита</span></div>
+        </button>
+
+        <button type="button" class="card" data-name="Курс омоложения (5 сеансов массажа)" data-price="4 900 ₽">
+          <div class="c-top">
+            <div>
+              <div class="c-name">Курс омоложения · 5 визитов</div>
+              <span class="c-badge">Для мамы или любимой</span>
+            </div>
+            <div class="c-price">4 900 ₽</div>
+          </div>
+          <p class="c-desc">Абонемент на 5 сеансов омолаживающего массажа лица, шеи и декольте — стойкий лифтинг и отдых после праздников.</p>
+          <div class="c-meta"><span>5 сеансов</span><span>Выгода до 35%</span></div>
+        </button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="label">Формат и подпись</div>
+      <div class="form-card">
+        <div class="fmt-grid">
+          <button type="button" class="fmt-btn active" data-fmt="Электронный сертификат в мессенджер">Электронный PDF</button>
+          <button type="button" class="fmt-btn" data-fmt="Бумажный сертификат в конверте">Бумажный конверт</button>
+        </div>
+        <input id="recipient" class="input" type="text" placeholder="Кому дарим? (например: для мамы)" />
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div><strong>Студия эстетической косметологии «Брусника»</strong></div>
+      <div style="margin-top:4px;">ул. Димитрова, 66 · б-р Ураева, 4 · ул. Зелёная, 1г</div>
+      <div style="margin-top:3px;">Ежедневно 09:00–20:00 · +7 (987) 725-70-00</div>
+    </footer>
+  </div>
+
+  <div class="sticky">
+    <a id="cta" class="cta" href="#" target="_blank">Оформить сертификат — 1 990 ₽</a>
+    <div class="cta-sub">Откроется чат с администратором в WhatsApp · быстрый ответ</div>
+  </div>
+
+  <script>
+    const phone = "79877257000";
+    let prog = "Программа «Мгновенное совершенство»";
+    let price = "1 990 ₽";
+    let branch = "Любой из 3 филиалов";
+    let fmt = "Электронный сертификат в мессенджер";
+
+    const previewName = document.getElementById("previewName");
+    const previewPrice = document.getElementById("previewPrice");
+    const previewBranch = document.getElementById("previewBranch");
+    const previewWho = document.getElementById("previewWho");
+    const recipient = document.getElementById("recipient");
+    const cta = document.getElementById("cta");
+
+    function update() {
+      const who = recipient.value.trim();
+      previewName.textContent = prog;
+      previewPrice.textContent = price;
+      previewBranch.textContent = `Филиал: ${branch}`;
+      previewWho.textContent = who ? `Для: ${who} · ${fmt}` : fmt;
+      cta.textContent = `Оформить сертификат — ${price}`;
+      const msg = `Здравствуйте! Хочу оформить подарочный сертификат в студию «Брусника»:\n• Программа: ${prog} (${price})\n• Филиал: ${branch}\n• Формат: ${fmt}${who ? `\n• Для кого: ${who}` : ""}`;
+      cta.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.querySelectorAll(".card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".card").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        prog = btn.dataset.name;
+        price = btn.dataset.price;
+        update();
+      });
+    });
+
+    document.querySelectorAll(".branch-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".branch-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        branch = btn.dataset.branch;
+        update();
+      });
+    });
+
+    document.querySelectorAll(".fmt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".fmt-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        fmt = btn.dataset.fmt;
+        update();
+      });
+    });
+
+    recipient.addEventListener("input", update);
+    update();
+  </script>
+</body>
+</html>

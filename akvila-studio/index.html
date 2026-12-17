@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подарочный сертификат — Аквила Студио | Йошкар-Ола</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #15111F;
+      --surface: #201A2F;
+      --canvas: #F9F5EE;
+      --plum: #4B2B63;
+      --gold: #E4B974;
+      --gold-deep: #C48F44;
+      --ink: #1D1827;
+      --muted: #B8AEC9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0B0812;
+      color: #F7F3EC;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      background:
+        radial-gradient(circle at 90% 8%, rgba(228, 185, 116, 0.22), transparent 36%),
+        radial-gradient(circle at 12% 28%, rgba(114, 65, 160, 0.34), transparent 44%),
+        var(--bg);
+      min-height: 100vh;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+      padding-bottom: 112px;
+    }
+    .hero {
+      padding: 32px 22px 20px;
+      text-align: center;
+    }
+    .monogram {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 1px solid rgba(228, 185, 116, 0.4);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .gallery-sheet {
+      margin: 14px 14px 0;
+      background: var(--canvas);
+      color: var(--ink);
+      border-radius: 28px;
+      padding: 20px 16px 22px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+    /* Resin-art inspired live certificate */
+    .cert-resin {
+      position: relative;
+      border-radius: 20px;
+      padding: 20px 18px;
+      color: #FFFDF8;
+      background:
+        radial-gradient(ellipse at 20% 15%, rgba(228, 185, 116, 0.42), transparent 55%),
+        radial-gradient(ellipse at 85% 85%, rgba(164, 93, 198, 0.55), transparent 55%),
+        linear-gradient(135deg, #1E1331 0%, #3E2257 52%, #191026 100%);
+      border: 1px solid rgba(228, 185, 116, 0.55);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .cert-resin::after {
+      content: "";
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 1px solid rgba(228, 185, 116, 0.25);
+      top: -90px;
+      right: -70px;
+      pointer-events: none;
+    }
+    .cert-kicker {
+      font-size: 10px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .cert-headline {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .cert-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(228, 185, 116, 0.3);
+    }
+    .cert-prog { font-size: 13px; font-weight: 600; }
+    .cert-who { font-size: 11px; color: #E8D7B8; margin-top: 2px; }
+    .cert-price {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      white-space: nowrap;
+    }
+    /* Pill switcher */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #ECE4D7;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+    .tab {
+      border: none;
+      background: transparent;
+      color: #534A61;
+      padding: 10px 6px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.18s ease;
+    }
+    .tab.active {
+      background: #2B1A40;
+      color: #FBE6C2;
+      box-shadow: 0 4px 12px rgba(43, 26, 64, 0.25);
+    }
+    .detail-card {
+      background: #fff;
+      border: 1px solid #E5DDD0;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .d-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .d-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .d-price {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--plum);
+      white-space: nowrap;
+    }
+    .d-desc {
+      font-size: 12.5px;
+      color: #5E556B;
+      margin-bottom: 10px;
+    }
+    .d-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid #F0EAE0;
+      font-size: 12px;
+      color: #362D45;
+    }
+    .d-list li::before { content: "✦ "; color: var(--gold-deep); }
+    .form-box {
+      background: #F1E9DC;
+      border-radius: 16px;
+      padding: 13px;
+    }
+    .form-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #3B2D4D;
+      margin-bottom: 8px;
+    }
+    .fmt-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .fmt-btn {
+      border: 1.5px solid #D5C8B5;
+      background: #FBF8F2;
+      color: #3B2D4D;
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .fmt-btn.active {
+      background: #2B1A40;
+      color: #FBE6C2;
+      border-color: #2B1A40;
+    }
+    .input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #D5C8B5;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    .info-card {
+      margin: 18px 14px 0;
+      background: var(--surface);
+      border: 1px solid rgba(228, 185, 116, 0.22);
+      border-radius: 20px;
+      padding: 16px 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .info-card strong { color: var(--gold); }
+    .sticky {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(21, 17, 31, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(228, 185, 116, 0.25);
+      padding: 12px 16px 16px;
+      z-index: 20;
+    }
+    .cta {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(90deg, #C48F44 0%, #EAC687 100%);
+      color: #181024;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 15px 16px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(228, 185, 116, 0.24);
+    }
+    .cta-sub {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="monogram">✦ Аквила Студио · Йошкар-Ола</div>
+      <h1>Подарите <em>вечер творчества</em> и вдохновения</h1>
+      <p class="hero-sub">Арт-вечера, живопись на холсте, эпоксидная смола и аромасвечи — сертификат с открытой датой</p>
+    </header>
+
+    <main class="gallery-sheet">
+      <div class="cert-resin">
+        <div class="cert-kicker">Akvila Studio · Gift Certificate</div>
+        <div class="cert-headline">Сертификат на мастер-класс</div>
+        <div class="cert-footer">
+          <div>
+            <div class="cert-prog" id="previewName">Картина на холсте или эпоксидная смола</div>
+            <div class="cert-who" id="previewWho">Электронный сертификат в мессенджер</div>
+          </div>
+          <div class="cert-price" id="previewPrice">3 200 ₽</div>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab" data-idx="0">Аромасвеча<br>2 200 ₽</button>
+        <button type="button" class="tab active" data-idx="1">Холст / Смола ★<br>3 200 ₽</button>
+        <button type="button" class="tab" data-idx="2">Для двоих<br>5 500 ₽</button>
+      </div>
+
+      <div class="detail-card" id="detail"></div>
+
+      <div class="form-box">
+        <div class="form-title">Как вручите сертификат?</div>
+        <div class="fmt-row">
+          <button type="button" class="fmt-btn active" data-fmt="Электронный сертификат в мессенджер">Электронный PDF</button>
+          <button type="button" class="fmt-btn" data-fmt="Печатный в фирменном конверте">Фирменный конверт</button>
+        </div>
+        <input id="recipient" class="input" type="text" placeholder="Имя получателя (например: для любимой подруги)" />
+      </div>
+    </main>
+
+    <footer class="info-card">
+      <div><strong>Аквила Студио</strong> · Прибрежный проезд, 4</div>
+      <div style="margin-top:4px;">Запись на любой мастер-класс из расписания · +7 (960) 094-94-66</div>
+    </footer>
+  </div>
+
+  <div class="sticky">
+    <a id="cta" class="cta" href="#" target="_blank">Оформить сертификат — 3 200 ₽</a>
+    <div class="cta-sub">Откроется чат с администратором в WhatsApp · оформим за 10 минут</div>
+  </div>
+
+  <script>
+    const phone = "79600949466";
+    const items = [
+      {
+        name: "Аромасвеча и диффузор для дома",
+        price: "2 200 ₽",
+        desc: "Уютный мастер-класс по созданию соевой свечи и аромата для дома — идеальный зимний подарок.",
+        points: ["Премиальные отдушки и натуральный воск", "Готовый подарок забираете сразу с собой", "Подходит для новичков, всё включено"]
+      },
+      {
+        name: "Картина на холсте или эпоксидная смола",
+        price: "3 200 ₽",
+        desc: "Самый популярный арт-вечер студии: объёмная живопись, акрил на холсте или интерьерные часы / поднос из смолы.",
+        points: ["Помощь профессионального художника", "Все материалы, краски и фартуки включены", "Свободный выбор даты по расписанию"]
+      },
+      {
+        name: "Арт-вечер для двоих (свидание)",
+        price: "5 500 ₽",
+        desc: "Красивый творческий вечер для пары или двух подруг — создаёте парные картины или изделия из смолы.",
+        points: ["Два полноценных изделия за один вечер", "Уютная студия на Прибрежном проезде", "Эмоции, которые останутся в интерьере"]
+      }
+    ];
+
+    let idx = 1;
+    let fmt = "Электронный сертификат в мессенджер";
+    const detail = document.getElementById("detail");
+    const previewName = document.getElementById("previewName");
+    const previewPrice = document.getElementById("previewPrice");
+    const previewWho = document.getElementById("previewWho");
+    const recipient = document.getElementById("recipient");
+    const cta = document.getElementById("cta");
+
+    function render() {
+      const it = items[idx];
+      detail.innerHTML = `
+        <div class="d-head">
+          <div class="d-title">${it.name}</div>
+          <div class="d-price">${it.price}</div>
+        </div>
+        <p class="d-desc">${it.desc}</p>
+        <ul class="d-list">${it.points.map(p => `<li>${p}</li>`).join("")}</ul>
+      `;
+      const who = recipient.value.trim();
+      previewName.textContent = it.name;
+      previewPrice.textContent = it.price;
+      previewWho.textContent = who ? `Для: ${who} · ${fmt}` : fmt;
+      cta.textContent = `Оформить сертификат — ${it.price}`;
+      const msg = `Здравствуйте! Хочу оформить подарочный сертификат в «Аквила Студио»:\n• Программа: ${it.name} (${it.price})\n• Формат: ${fmt}${who ? `\n• Для кого: ${who}` : ""}`;
+      cta.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        idx = Number(btn.dataset.idx);
+        render();
+      });
+    });
+
+    document.querySelectorAll(".fmt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".fmt-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        fmt = btn.dataset.fmt;
+        render();
+      });
+    });
+
+    recipient.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
