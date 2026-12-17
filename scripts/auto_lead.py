@@ -566,11 +566,29 @@ def main():
 Важно: выбери тёмную благородную палитру (bg/surface тёмные, text светлый, accent яркий контрастный под нишу), и обязательно подставь точный выбранный id в ссылки внутри msg и followup."""
 
     client = genai.Client(api_key=api_key)
-    interaction = client.interactions.create(
-        model="gemini-4-hydrogen",
-        input=prompt,
-        tools=[{"type": "google_search"}],
-    )
+    models_to_try = [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "gemini-4-hydrogen",
+    ]
+    interaction = None
+    last_err = None
+    for model_name in models_to_try:
+        try:
+            print(f"Trying model: {model_name}")
+            interaction = client.interactions.create(
+                model=model_name,
+                input=prompt,
+                tools=[{"type": "google_search"}],
+            )
+            print(f"Model succeeded: {model_name}")
+            break
+        except Exception as e:
+            print(f"Model {model_name} failed: {e}", file=sys.stderr)
+            last_err = e
+
+    if interaction is None:
+        raise RuntimeError(f"All models failed. Last error: {last_err}")
 
     raw_text = interaction.output_text
     if not raw_text:
