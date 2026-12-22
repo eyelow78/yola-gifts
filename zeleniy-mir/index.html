@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Зелёный Мир · Подарочный сертификат на цветы и нобилис 24/7</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="floral.css">
+</head>
+<body>
+  <header class="head">
+    <a class="brand" href="https://zelmir12.ru/" target="_blank" rel="noopener">
+      <img src="logo.svg" alt="Зелёный Мир" width="40" height="40">
+      <span class="brand-text"><b>Зелёный Мир</b><small>Йошкар-Ола · Ленинский, 15Б</small></span>
+    </a>
+    <div class="head-right">
+      <span class="badge-24">Работаем 24/7</span>
+      <a class="phone-btn" href="tel:+79024657110">+7 (902) 465-71-10</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="atelier">
+      <div class="atelier-media">
+        <img src="nobilis.webp" alt="Иллюстрация зимней композиции из хвои нобилиса, кремовых роз и апельсинов" width="1152" height="864" fetchpriority="high">
+      </div>
+      <div class="atelier-body">
+        <span class="tag-pill"><span class="tag-dot" aria-hidden="true"></span>Подарочный сертификат · 24/7</span>
+        <h1>Цветы, которые выберут сами</h1>
+        <p class="sub">Не нужно угадывать сорт и оттенок. Получатель сам выберет свежий букет, зимний нобилис, розу в колбе или домашнее растение с помощью флориста.</p>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Подбор цветочного сертификата">
+      <div class="panel">
+        <div>
+          <span class="step-label">1. Что ближе получателю</span>
+          <div class="mood-grid" role="group" aria-label="Направление подарка">
+            <button type="button" class="mood-btn" data-mood="nobilis" aria-pressed="true">
+              <b>Нобилис к празднику</b><small>Зимние композиции</small>
+            </button>
+            <button type="button" class="mood-btn" data-mood="bouquet" aria-pressed="false">
+              <b>Свежий букет</b><small>Розы, альстромерии</small>
+            </button>
+            <button type="button" class="mood-btn" data-mood="potted" aria-pressed="false">
+              <b>Горшечное растение</b><small>С кашпо и уходом</small>
+            </button>
+            <button type="button" class="mood-btn" data-mood="dome" aria-pressed="false">
+              <b>Роза в колбе</b><small>Цветок на годы</small>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="budget-head">
+            <label class="step-label" for="budget" style="margin:0">2. Сумма сертификата</label>
+            <strong class="budget-val" id="budget-val">4 000 ₽</strong>
+          </div>
+          <input id="budget" type="range" min="2000" max="10000" step="250" value="4000">
+          <div class="presets" role="group" aria-label="Быстрый выбор суммы">
+            <button type="button" class="preset-btn" data-preset="2800" aria-pressed="false">2 800 ₽</button>
+            <button type="button" class="preset-btn" data-preset="4000" aria-pressed="true">4 000 ₽</button>
+            <button type="button" class="preset-btn" data-preset="5750" aria-pressed="false">5 750 ₽</button>
+            <button type="button" class="preset-btn" data-preset="7500" aria-pressed="false">7 500 ₽</button>
+          </div>
+          <div class="catalog-hint" aria-live="polite">
+            <small>На что хватит по каталогу zelmir12.ru</small>
+            <p id="catalog-text"></p>
+          </div>
+        </div>
+
+        <div>
+          <span class="step-label">3. Как удобно получить</span>
+          <div class="delivery-row" role="group" aria-label="Способ получения">
+            <button type="button" class="deliv-btn" data-delivery="pickup" aria-pressed="true">
+              <span><b>Забрать в салоне 24/7</b><small>Ленинский проспект, 15Б</small></span>
+            </button>
+            <button type="button" class="deliv-btn" data-delivery="courier" aria-pressed="false">
+              <span><b>Доставка курьером</b><small>По Йошкар-Оле</small></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="florist-tag" aria-label="Карточка выбранного сертификата" aria-live="polite">
+        <span class="tag-hole" aria-hidden="true"></span>
+        <p class="tag-kicker">Открытка флориста · Зелёный Мир</p>
+        <p class="tag-sum" id="tag-sum">4 000 ₽</p>
+        <p class="tag-meta"><strong id="tag-mood">Композиция из нобилиса</strong><br><span id="tag-delivery">Забрать на Ленинском пр., 15Б (круглосуточно)</span></p>
+        <hr class="tag-divider">
+        <button type="button" class="cta-orange" id="ask-btn">Запросить сертификат →</button>
+        <p class="tag-note">Страница формирует запрос флористу. Оплата, точный срок действия и выпуск сертификата подтверждаются в переписке.</p>
+      </aside>
+    </section>
+
+    <section class="faq" aria-label="Частые вопросы">
+      <details open>
+        <summary>Можно ли забрать сертификат поздно вечером?</summary>
+        <p>Да, главный салон «Зелёный Мир» на Ленинском проспекте, 15Б работает круглосуточно. Также можно уточнить курьерскую доставку по телефону +7 (8362) 21-25-97.</p>
+      </details>
+      <details>
+        <summary>На что можно потратить сертификат?</summary>
+        <p>Ориентиры букетов взяты с сайта zelmir12.ru для примера. Получатель сможет выбрать любые цветы, композиции или растения, а флорист поможет собрать букет. Ботаническое изображение в шапке — иллюстрация.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <span>Зелёный Мир (ИП Чезганова М.В.) · Йошкар-Ола, Ленинский пр., 15Б · 24/7</span>
+    <a href="tel:+79024657110">+7 (902) 465-71-10</a>
+    <a href="tel:+78362212597">Доставка: +7 (8362) 21-25-97</a>
+    <a href="https://t.me/zelmir12" target="_blank" rel="noopener">Telegram ↗</a>
+    <a href="https://vk.com/zelmir12" target="_blank" rel="noopener">ВКонтакте ↗</a>
+    <a href="mailto:zelmir2008@yandex.ru">zelmir2008@yandex.ru</a>
+  </footer>
+
+  <dialog id="dlg" aria-labelledby="dlg-h">
+    <div class="dlg-top">
+      <h2 id="dlg-h">Сообщение флористу</h2>
+      <button type="button" class="xbtn" id="xbtn" aria-label="Закрыть">×</button>
+    </div>
+    <p class="sub" style="margin-top:8px">Скопируйте готовый запрос и отправьте в Telegram или на почту салона.</p>
+    <div class="msg-box" id="msg-box"></div>
+    <div class="dlg-btns">
+      <button type="button" class="cta-orange" id="copy-btn">Скопировать текст запроса</button>
+      <a class="ghost-btn" href="https://t.me/zelmir12" target="_blank" rel="noopener">Открыть Telegram @zelmir12 ↗</a>
+      <a class="ghost-btn" href="https://vk.com/zelmir12" target="_blank" rel="noopener">Открыть ВКонтакте ↗</a>
+      <a class="ghost-btn" id="mail-btn">Отправить на zelmir2008@yandex.ru</a>
+    </div>
+    <p class="status-line" id="copy-status" role="status" aria-live="polite"></p>
+  </dialog>
+
+  <script src="floral.js"></script>
+</body>
+</html>

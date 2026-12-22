@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#140f0c">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Ресторан «Мари» · Приглашение к дровяной печи в Йошкар-Оле</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="hearth.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand-link" href="https://mari12.ru/" target="_blank" rel="noopener">
+      <img src="logo.png" alt="Ресторан Мари — Марий Сийгудо" width="92" height="38">
+      <span class="brand-sub">Марий Сийгудо</span>
+    </a>
+    <a class="call-pill" href="tel:+78362304504">8 (8362) 304-504</a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-art">
+        <img src="hearth.webp" alt="Иллюстрация дровяной печи и румяных марийских блинов на чугунных сковородах" width="1152" height="864" fetchpriority="high">
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">Йошкар-Ола · Марийская кухня</p>
+        <h1>Тёплое застолье <em>из печи</em></h1>
+        <p class="lead">Подарите близким ужин в деревянной избе с настоящей дровяной печью и марийскими блинами коман мелна, шульо мелна и паренге мелна.</p>
+      </div>
+    </section>
+
+    <svg class="ornament" viewBox="0 0 600 16" preserveAspectRatio="none" aria-hidden="true">
+      <pattern id="mari-stitch" width="32" height="16" patternUnits="userSpaceOnUse">
+        <path d="M0 8h6l4-5 4 5-4 5-4-5m12 0h14M16 3l3 5-3 5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      </pattern>
+      <rect width="600" height="16" fill="url(#mari-stitch)"/>
+    </svg>
+
+    <section class="studio" aria-label="Конструктор приглашения">
+      <article class="card-preview" aria-live="polite">
+        <div class="card-frame">
+          <div class="card-head">
+            <span class="card-seal">Приглашение к столу</span>
+            <span class="card-city">Марий Сийгудо</span>
+          </div>
+          <h2 class="card-title" id="pv-title">Ужин у дровяной печи</h2>
+          <p class="card-hall" id="pv-hall">Основной зал · марийская национальная кухня</p>
+          <p class="card-for" id="pv-for">Именное приглашение · можно подписать ниже</p>
+          <div class="card-foot">
+            <strong class="card-sum" id="pv-sum">3 000 ₽</strong>
+            <span class="card-dish" id="pv-dish">Трёхслойные блины коман мелна из печи</span>
+          </div>
+        </div>
+      </article>
+
+      <div class="controls">
+        <fieldset>
+          <legend>1. Выберите атмосферу зала</legend>
+          <div class="hall-grid" role="group" aria-label="Зал и повод">
+            <button type="button" class="hall-btn" data-hall="main" aria-pressed="true">
+              <span><b>Ужин у дровяной печи</b><small>Основной зал · просторный и светлый</small></span>
+              <span class="tag">Классика</span>
+            </button>
+            <button type="button" class="hall-btn" data-hall="hunter" aria-pressed="false">
+              <span><b>Камерный вечер для двоих</b><small>Зал «Дом охотника»</small></span>
+              <span class="tag">Для двоих</span>
+            </button>
+            <button type="button" class="hall-btn" data-hall="apiary" aria-pressed="false">
+              <span><b>Семейное застолье</b><small>Зал «Дом пасечника»</small></span>
+              <span class="tag">Семье</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Желаемый номинал</legend>
+          <div class="sum-row" role="group" aria-label="Номинал сертификата">
+            <button type="button" class="sum-btn" data-sum="2 000 ₽" aria-pressed="false">2 000 ₽</button>
+            <button type="button" class="sum-btn" data-sum="3 000 ₽" aria-pressed="true">3 000 ₽</button>
+            <button type="button" class="sum-btn" data-sum="5 000 ₽" aria-pressed="false">5 000 ₽</button>
+            <button type="button" class="sum-btn" data-sum="Уточнить" aria-pressed="false">Другая сумма</button>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="recipient">3. Кому подписываем (по желанию)</label>
+          <input id="recipient" type="text" maxlength="60" autocomplete="off" placeholder="Например, Маме и папе на Новый год">
+        </div>
+
+        <button type="button" class="cta" id="open-dlg">Подготовить запрос в ресторан →</button>
+        <p class="micro">Демо-страница для подготовки запроса. Точный номинал, срок действия и оплату подтвердит администратор ресторана.</p>
+      </div>
+    </section>
+
+    <section class="hearth-notes" aria-label="Подробности о ресторане">
+      <details open>
+        <summary>Что готовят в дровяной печи?</summary>
+        <p>Сердце ресторана «Мари» — настоящая марийская дровяная печь. Здесь пекут традиционные марийские блины коман мелна, шульо мелна и паренге мелна. Изображение очага на странице — художественная иллюстрация.</p>
+      </details>
+      <details>
+        <summary>Как забрать сертификат и забронировать стол?</summary>
+        <p>Отправьте подготовленный текст администратору во ВКонтакте, по почте или позвоните по номеру 8 (8362) 304-504. Получатель сможет заранее выбрать удобный день и зал на ул. Подольских Курсантов, 5.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <span>Ресторан «Мари» (Марий Сийгудо) · Йошкар-Ола, ул. Подольских Курсантов, 5</span>
+    <a href="tel:+78362304504">8 (8362) 304-504</a>
+    <a href="https://vk.com/mari_restoran" target="_blank" rel="noopener">ВКонтакте ↗</a>
+    <a href="mailto:marii.12@yandex.ru">marii.12@yandex.ru</a>
+    <a href="https://mari12.ru/" target="_blank" rel="noopener">mari12.ru ↗</a>
+  </footer>
+
+  <dialog id="dlg" aria-labelledby="dlg-title">
+    <div class="dlg-head">
+      <h2 id="dlg-title">Запрос администратору</h2>
+      <button type="button" class="close-btn" id="close-dlg" aria-label="Закрыть">×</button>
+    </div>
+    <p class="micro">Скопируйте сообщение для ВКонтакте или отправьте сразу на почту ресторана. Оплата и выпуск сертификата проходят напрямую в заведении.</p>
+    <div class="draft-box" id="draft"></div>
+    <div class="dlg-actions">
+      <a class="cta" href="https://vk.com/mari_restoran" target="_blank" rel="noopener">Открыть ВКонтакте ресторана ↗</a>
+      <button type="button" class="sec-btn" id="copy-btn">Скопировать текст запроса</button>
+      <a class="sec-btn" id="mail-link">Отправить на почту marii.12@yandex.ru</a>
+      <a class="sec-btn" href="tel:+78362304504">Позвонить 8 (8362) 304-504</a>
+    </div>
+    <p class="copy-msg" id="copy-msg" role="status" aria-live="polite"></p>
+  </dialog>
+
+  <script src="invite.js"></script>
+</body>
+</html>
