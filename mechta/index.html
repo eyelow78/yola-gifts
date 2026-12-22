@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#270f14">
+  <meta name="robots" content="noindex">
+  <title>SPA в подарок к Новому году · Мечта Бьюти в Йошкар-Оле</title>
+  <link rel="icon" href="logo-white.svg">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../glass/liquid-glass.css">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="ice" viewBox="-25 -25 50 50">
+      <g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" fill="none">
+        <path id="branch" d="M0 -23V23M-4 -19L0 -15L4 -19M-4 19L0 15L4 19M-6 -14L0 -8L6 -14M-6 14L0 8L6 14"/>
+        <use href="#branch" transform="rotate(60)"/><use href="#branch" transform="rotate(120)"/>
+      </g>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M14 5L21 12L14 19" stroke="currentColor" stroke-width="1.4" fill="none"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M4 3Q1 6 6 14Q14 24 20 20L22 17L16 13L13 16Q9 14 8 10L11 8L7 2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+<main>
+  <header>
+    <img src="logo-white.svg" alt="Мечта Бьюти" width="85" height="78">
+    <a href="#contacts" class="location"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22Q4 14 4 10A8 8 0 0 1 20 10Q20 14 12 22Z"/><circle cx="12" cy="10" r="3"/></g></svg>Йошкар-Ола</a>
+    <a href="tel:+79278857813" class="telephone" aria-label="Позвонить в салон"><svg aria-hidden="true"><use href="#phone"/></svg><span>+7 (927) 885-78-13</span></a>
+  </header>
+  <aside class="still" aria-label="Предпросмотр сертификата">
+    <img id="winter" src="winter.webp" alt="" fetchpriority="high">
+    <div class="gift" aria-live="polite">
+      <div class="label">Подарочный сертификат</div>
+      <div class="sum" id="sum">5 000 ₽</div>
+      <span id="term">6 месяцев · многократный</span>
+      <svg class="charm" viewBox="0 0 109 155" aria-hidden="true"><g fill="none" stroke="currentColor">
+        <path d="M52 0V51H62V58H48V51H55V0M51 47Q23 22 28 41T52 47Q84 20 79 39T52 47Q44 48 31 61M55 47Q73 47 79 58"/>
+        <circle cx="55" cy="98" r="40"/><circle cx="55" cy="98" r="36" stroke-dasharray="1 4"/>
+        <use href="#ice" x="24" y="67" width="62" height="62"/>
+      </g></svg>
+    </div>
+  </aside>
+  <section class="picker">
+    <div class="eyebrow label"><svg aria-hidden="true"><use href="#ice"/></svg>Новогодняя коллекция</div>
+    <h1>SPA <i>в подарок</i></h1>
+    <p class="intro">Выберите ритуал для близкого человека.<br>Мы подберём сертификат на подходящую сумму.</p>
+    <div id="rituals" role="group" aria-label="Выберите SPA-программу"></div>
+    <div class="actions">
+      <button id="order">Сертификат на <span id="amount">5 000 ₽</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button id="compare">Сравнить ритуалы</button>
+    </div>
+  </section>
+</main>
+<footer id="contacts">
+  <a href="https://mechtabeauty-global.ru/joshkar-ola/salon" target="_blank" rel="noopener">Мечта Бьюти · Йошкар-Ола, ул. Машиностроителей, 61</a>
+  <a href="tel:+79278857813">+7 (927) 885-78-13</a>
+  <a href="https://vk.com/mechtabeautyo">ВКонтакте ↗</a>
+</footer>
+<dialog id="panel" aria-labelledby="title">
+  <form method="dialog"><button aria-label="Закрыть" class="close">×</button></form>
+  <h2 id="title"></h2>
+  <div id="content"></div>
+</dialog>
+<script src="../glass/liquid-glass.js"></script>
+<script src="selection.js"></script>
+</body>
+</html>

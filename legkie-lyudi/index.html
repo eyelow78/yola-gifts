@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#041e41">
+<meta name="robots" content="noindex,nofollow">
+<title>Лёгкие люди — новогодний сертификат на полёт</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="flight.css">
+<link rel="stylesheet" href="../glass/liquid-glass.css">
+</head>
+<body>
+<main>
+<section class="scene">
+<img class="land" src="winter.png" alt="">
+<div class="inside">
+<header>
+<img width="88" height="62" src="club.png" alt="Лёгкие люди">
+<div class="place">Клуб воздухоплавателей<br>Йошкар-Ола</div>
+<nav><a href="#info">О полёте</a><a href="#contacts">Контакты</a></nav>
+<a class="phone" href="tel:+79278830444" aria-label="Позвонить в клуб +7 927 883-04-44"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 3h4l2 5-3 2c1 3 4 6 7 7l2-3 5 2v4c0 3-8 1-13-4S0 3 4 3Z"/></svg><span>+7 927 883-04-44</span></a>
+</header>
+<div class="story">
+<div class="kicker"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"><path id="ice" d="M12 1V23 M9 3l3 3 3-3M9 21l3-3 3 3"/><use href="#ice" transform="rotate(60 12 12)"/><use href="#ice" transform="rotate(120 12 12)"/></svg>Новогодний сертификат</div>
+<h1>Подарите<br><em>небо</em><svg viewBox="0 0 78 65" aria-hidden="true"><path d="M28 4Q29 32 50 34Q29 36 28 64Q26 36 5 34Q26 32 28 4M62 0Q63 14 74 15Q63 16 62 30Q61 16 50 15Q61 14 62 0"/></svg></h1>
+<p>Полёт на воздушном шаре <br>над лесами Марий&nbsp;Эл</p>
+</div>
+<div class="ticket">
+<div class="party">
+<strong>Кто полетит?</strong>
+<div role="group" aria-label="Число участников">
+<button data-pax="1" aria-pressed="false">Один</button>
+<button data-pax="2" aria-pressed="true">Вдвоём</button>
+<button data-pax="4" aria-pressed="false">Вчетвером</button>
+</div>
+</div>
+<div class="fare" aria-live="polite"><div><b id="kind"></b><small id="desc"></small></div><strong id="price"></strong></div>
+<button class="action" id="start">Хочу подарить <span>↗</span></button>
+</div>
+</div>
+</section>
+<section id="info">
+<div><span class="kicker">Срок действия — один год</span><h2>До встречи<br><em>в небе</em></h2></div>
+<div class="questions">
+<details open><summary>Как получить сертификат?</summary><p>Выберите число участников и нажмите «Хочу подарить». Отправьте подготовленный запрос в клуб. Координатор подтвердит стоимость и подскажет, как оплатить и получить подарок.</p></details>
+<details><summary>Нужно ли сразу знать дату?</summary><p>Нет. Получатель свяжется с пилотом или координатором и выберет подходящий день. Если погода помешает старту, вместе найдёте новую дату.</p></details>
+<details><summary>Куда летит шар?</summary><p>Район полёта согласуют заранее, а маршрут определяет ветер. Клуб организует поездку до места старта и встречу после посадки. Зимний пейзаж на открытке — иллюстрация.</p></details>
+<details><summary>Что означает сертификат клуба?</summary><p>Сертификат поддерживает развитие воздухоплавания. В благодарность клуб проводит для его владельца бесплатный полёт. Коммерческих перевозок клуб не выполняет. <a href="https://www.ll12.ru/#howmatch">Условия клуба ↗</a></p></details>
+</div>
+</section>
+</main>
+<footer id="contacts"><span>Лёгкие люди · Йошкар-Ола</span><a href="tel:+78362330444">+7 (8362) 33-04-44</a><a href="https://t.me/ll12ru">Telegram ↗</a><a href="https://vk.com/legkie_lyudi">ВКонтакте ↗</a><a href="mailto:midobriy@gmail.com">midobriy@gmail.com</a></footer>
+<dialog aria-labelledby="title">
+<button id="close" aria-label="Закрыть">×</button>
+<div class="kicker">Лёгкие люди</div>
+<h2 id="title">Запрос в клуб</h2>
+<p id="draft"></p>
+<p>Для отправки подтвердите сообщение в WhatsApp. Оплату и получение обсудите с координатором.</p>
+<a class="action" id="send" target="_blank" rel="noopener">Открыть WhatsApp ↗</a>
+<button id="copy">Скопировать текст</button>
+<a href="tel:+79278830444">+7 927 883-04-44</a>
+</dialog>
+<script src="../glass/liquid-glass.js"></script>
+<script src="flight.js"></script>
+</body>
+</html>
+
+

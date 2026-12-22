@@ -1,0 +1,98 @@
+*{box-sizing:border-box}
+:root{--ink:#35233f;--plum:#694178;--muted:#6f6373;--line:#dcd1e0;--paper:#fbf9fc;--serif:"Cormorant Garamond",Georgia,serif;color:var(--ink);background:var(--paper);font:500 16px/1.55 Manrope,Arial,sans-serif}
+body{margin:0;min-height:100svh;display:grid;grid-template-columns:50% 50%;grid-template-rows:auto 1fr auto;grid-template-areas:"head art" "main art" "foot art"}
+a{color:inherit;text-underline-offset:4px}
+button,input{font:inherit;color:inherit;border:0;background:none;padding:0}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #8a46b9;outline-offset:3px}
+header,main,footer{width:min(81%,536px);margin:auto}
+header,header a,.season,.next,summary,footer,nav,.ornament{display:flex;align-items:center}
+header,footer,summary,nav{justify-content:space-between}
+header{grid-area:head;padding:clamp(22px,4vh,54px) 0}
+header a{height:44px;text-decoration:none}
+header img{width:182px;height:auto}
+.call{font-weight:600;gap:9px;font-size:15px;color:var(--plum)}
+.art{grid-area:art;position:sticky;align-self:start;top:0;isolation:isolate;display:grid;place-items:center;height:100svh;background:#783990;overflow:hidden;container-type:inline-size}
+#satin{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+#gift{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(70%,520px,128svh);aspect-ratio:1.68;border-radius:clamp(14px,3.2cqw,26px);color:white;--lg-tint:rgb(48 12 68 / .34);--lg-shadow:0 20px 50px #290d3d50,0 4px 10px #3a193c29;background:#4a245987;text-align:center;text-shadow:0 1px 8px #3b0f42;line-height:1.2}
+#gift::before{content:"";position:absolute;inset:2.8%;border:1px solid #fff5;border-radius:clamp(10px,2.3cqw,20px)}
+.ornament{width:46%;justify-content:center;gap:7%;margin-bottom:3%}
+.ornament svg{width:20%;height:auto;aspect-ratio:1}
+.ornament:before,.ornament:after{content:"";height:1px;background:linear-gradient(to right,transparent,#fffd);flex:1}
+.ornament:after{transform:scaleX(-1)}
+#gift span,.season,dialog small{font-size:clamp(10px,1.74cqw,13px);font-weight:600;letter-spacing:.17em;text-transform:uppercase}
+#price{font-size:clamp(25px,8cqw,60px);font-weight:500;line-height:1.36;letter-spacing:-.04em}
+#gift em{font:italic 500 clamp(20px,4.6cqw,35px)/1.1 var(--serif)}
+main{grid-area:main;align-self:center;padding:12px 0}
+.season{color:var(--plum);font-size:11px;gap:12px}
+.season svg{width:28px;height:28px}
+h1,h2{font:500 clamp(54px,5.5vw,86px)/.96 var(--serif);letter-spacing:-.045em;margin:20px 0}
+h1 i{color:#79518b}
+.intro{max-width:458px;color:var(--muted);margin:0 0 clamp(24px,4vh,42px)}
+fieldset{padding:0;margin:0;border:0;min-width:0}
+legend{padding:0;margin:0 0 12px;font-weight:700;font-size:15px}
+.amounts{display:grid;grid-template-columns:repeat(3,1fr) 1.3fr;gap:8px}
+.amounts button{font-weight:600;line-height:1.12;min-height:47px;border:1px solid var(--line);border-radius:13px;font-size:clamp(13px,1.16vw,16px)}
+.amounts button[aria-pressed=true]{border-color:var(--plum);color:var(--plum);background:#eee4f2;box-shadow:inset 0 0 0 .5px var(--plum)}
+#custom{padding-top:14px;font-size:14px}
+input{border:1px solid #9b8aa2;padding:10px 14px;border-radius:12px;background:white;width:100%;font-size:16px;margin:6px 0 0}
+#error{color:#9c294d}
+.idea{display:flex;align-items:center;gap:16px;margin:18px 0 22px;min-height:50px;font-size:15px;line-height:1.45}
+.idea svg{flex:none;color:#936fa4}
+small{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
+.next{justify-content:space-between;padding:0 24px;border-radius:16px;background:var(--plum);font-weight:600;text-decoration:none;color:white;width:100%;height:60px}
+.next svg{width:24px;height:24px}
+details,dialog p{font-size:14px;color:var(--muted)}
+summary{list-style:none;min-height:50px;color:var(--plum);font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:23px;font-weight:400}
+details[open] summary:after{content:"−"}
+details p{margin:0 0 10px}
+footer{grid-area:foot;padding:18px 0 30px;border-top:1px solid var(--line);margin-top:14px;gap:4px 12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+footer a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+dialog{position:fixed;width:min(444px,94%);max-height:94svh;border:0;padding:38px 30px 22px;border-radius:24px;background:var(--paper);color:inherit}
+dialog::backdrop{background:#24102880;backdrop-filter:blur(6px)}
+dialog small{color:var(--plum);font-size:11px}
+.close{position:absolute;right:10px;top:10px;font-size:26px;width:44px;height:44px}
+h2{font-size:44px}
+#message{padding:15px;background:#eee5f1;border-radius:12px;color:var(--ink)}
+nav{font-size:14px;color:var(--plum);font-weight:600;margin-top:8px}
+nav a,nav button{display:flex;align-items:center;min-height:44px}
+@media(hover:hover){
+.next:hover{background:#512c63}
+.amounts button:hover{border-color:var(--plum)}
+a:not(.next):hover,summary:hover,nav button:hover{text-decoration:underline}
+}
+@media(max-width:930px){
+header,main,footer{width:89%}
+.amounts{gap:5px}
+}
+@media(max-width:800px){
+body{display:block}
+header,main,footer{width:min(90%,510px)}
+header{padding:8px 0}
+header img{width:148px}
+.call{font-size:14px}
+.art{height:clamp(207px,60vw,345px);position:relative}
+#gift{width:min(65%,350px)}
+#price{font-size:clamp(25px,7.8cqw,40px)}
+#gift em{font-size:clamp(20px,5.5cqw,26px)}
+#gift span{font-size:clamp(8px,2.25cqw,11px);letter-spacing:.13em}
+main{padding:19px 0 0}
+.season{font-size:10px;letter-spacing:.11em;gap:8px}
+.season svg{width:22px;height:22px}
+h1{font-size:clamp(42px,12.7vw,64px);margin:10px 0 12px}
+.intro{font-size:14px;line-height:1.45;margin-bottom:18px}
+legend{font-size:14px;margin-bottom:9px}
+.amounts button{font-size:clamp(12px,3.3vw,15px);border-radius:12px;min-height:45px}
+.idea{margin:12px 0 15px;gap:11px;font-size:14px}
+.next{height:54px;padding:0 18px;font-size:15px}
+footer{display:block;padding:6px 0 22px;margin-top:4px}
+dialog{padding:34px 19px 18px}
+}
+@media(max-width:365px){
+.amounts button:last-child{padding:0 6px}
+.idea{font-size:13px}
+h1{font-size:12vw}
+#gift{width:70%}
+}

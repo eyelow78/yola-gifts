@@ -1,0 +1,102 @@
+@font-face{font-family:Poster;src:url(cyrillic.woff2);font-weight:700;font-display:swap;unicode-range:U+0400-04ff}
+@font-face{font-family:Poster;src:url(latin.woff2);font-weight:700;font-display:swap;unicode-range:U+0000-00ff}
+*{box-sizing:border-box}
+:root{--aqua:#00ffff;color-scheme:dark;background:#000;color:white;font:16px/1.35 Arial,sans-serif}
+body{margin:auto;width:min(86%,1400px);min-height:100svh;display:flex;flex-direction:column}
+a,button{color:inherit;font:inherit;cursor:pointer;background:none;border:none;text-decoration:none}
+a:hover{color:var(--aqua)}
+svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+header,footer,header a,footer span,footer a,.kicker,.primary,.stamp,#close,#mail{display:flex;align-items:center;gap:10px}
+header,footer{min-height:85px}
+header{border-bottom:1px solid #262626;font-weight:600}
+header img{width:126px;height:auto;filter:contrast(1.35)}
+header span{font-size:13px;color:#bcbcbc;border-left:1px solid #444;padding:4px 0 4px 18px;margin-left:8px}
+header a,footer a{margin-left:auto;min-height:44px}
+header svg,footer svg,.kicker svg{color:var(--aqua)}
+footer{color:#ccc;gap:4vw;font-size:15px;border-top:1px solid #262626}
+footer svg{width:18px}
+main{flex:1;display:grid;grid-template-columns:46% 54%;grid-template-rows:1fr auto auto 1fr;align-items:center;padding:26px 0}
+.copy{grid-row:2;align-self:end}
+.kicker{margin:0;font-size:14px;letter-spacing:.13em;text-transform:uppercase;font-weight:bold}
+.kicker svg{width:26px;height:26px}
+h1,h2{font:700 min(8.35vw,136px)/1 Poster,sans-serif;letter-spacing:-.045em;transform:skewX(-7deg);text-transform:uppercase;margin:.18em 0 .36em}
+em{display:block;color:var(--aqua);font-style:normal}
+figure{margin:0;position:relative;grid-row:1/5;grid-column:2;align-self:center}
+#art{display:block;width:100%;height:auto}
+#ticket{position:absolute;bottom:13%;right:10%;width:46%;border-radius:19px;padding:4%;background:#191e21ba;--lg-tint:#08121992;--lg-solid:#10161b;--lg-solid-text:white;--lg-shadow:0 12px 40px #0008}
+#ticket[data-lg-material=source]{background:transparent}
+.stamp{justify-content:space-between;font-size:clamp(12px,1.08vw,17px);letter-spacing:.1em}
+.stamp b{font-weight:900}
+.stamp span{font-size:.85em}
+#gift{display:block;font:700 min(2.45vw,40px)/1.2 Poster,sans-serif;letter-spacing:-.02em;margin:7% 0 9%}
+.code{height:clamp(12px,1.6vw,27px);background:repeating-linear-gradient(to right,#fff 0 1px,transparent 1px 3px,#fff 3px 7px,transparent 7px 10px,#fff 10px 12px,transparent 12px 13px,#fff 13px 15px,transparent 15px 19px,#fff 19px 20px,transparent 20px 22px);opacity:.82}
+form{grid-row:3;align-self:start}
+fieldset,legend{border:none;margin:0;padding:0;min-width:0}
+legend{font-size:18px;color:#dedede;margin-bottom:14px}
+.options,.places{display:flex;gap:8px;flex-wrap:wrap}
+label{position:relative;cursor:pointer}
+input{opacity:0;position:absolute;height:100%;width:100%;margin:0;cursor:pointer}
+label span{display:flex;align-items:center;justify-content:center;min-height:45px;border:1px solid #555;border-radius:30px;padding:10px clamp(12px,1.22vw,19px);font-size:16px}
+label:hover span{border-color:white}
+input:checked+span{background:white;border-color:white;color:black}
+input:focus-visible+span,:is(button,a):focus-visible{outline:3px solid #ff8e48;outline-offset:4px}
+.primary{background:var(--aqua);color:black;border-radius:50px;min-height:62px;justify-content:space-between;gap:38px;padding:12px 28px;font-size:18px;font-weight:bold;margin-top:30px}
+.primary:hover{color:black;background:#a1ffff}
+.primary svg{stroke-width:2}
+body:has(dialog[open]){overflow:hidden}
+dialog{background:#141619;color:white;width:min(470px,94%);padding:30px;border:1px solid #3f494c;border-radius:26px}
+dialog::backdrop{background:#000a;backdrop-filter:blur(8px)}
+#close{position:absolute;right:15px;top:15px;width:44px;height:44px;justify-content:center;border-radius:50%;background:#303338}
+h2{font-size:46px;margin:.4em 0 .65em}
+.places label{flex:1}
+.places span{flex-direction:column;align-items:flex-start;border-radius:12px;gap:4px;padding:14px;font-weight:600}
+small{font-weight:400}
+#message{line-height:1.48;margin:22px 0 10px}
+.note{color:#bcbcbc;font-size:14px}
+dialog .primary{gap:12px;font-size:16px;padding:12px 22px;margin-top:19px}
+#mail{justify-content:center;margin-top:6px;min-height:44px}
+@media(max-width:1160px){
+ body{width:91%}
+ .options{display:grid;grid-template-columns:repeat(2,1fr);max-width:370px}
+ .primary{width:100%;max-width:370px;margin-top:20px}
+ dialog .primary{max-width:none}
+ footer{font-size:13px;gap:16px}
+}
+@media(max-width:760px){
+ body{width:min(91%,480px)}
+ header,footer{min-height:62px;font-size:14px}
+ header img{width:96px}
+ header span{display:none}
+ header svg{width:18px}
+ main{display:flex;justify-content:center;flex-direction:column;padding:22px 0}
+ .copy,form{align-self:stretch}
+ .kicker{font-size:11px;letter-spacing:.11em;gap:7px;justify-content:center}
+ .kicker svg{width:21px;height:21px}
+ h1{font-size:min(11.65vw,61px);text-align:center;margin:.22em 0 0}
+ em{display:inline}
+ figure{width:min(100%,45svh);min-width:270px}
+ #ticket{right:5%;padding:4%;width:50%;border-radius:13px;bottom:10%}
+ #gift{font-size:min(5vw,24px)}
+ .stamp{font-size:11px}
+ legend{font-size:16px;margin-bottom:12px}
+ .options,.primary{max-width:none}
+ .primary{min-height:54px;margin-top:14px}
+ footer{gap:8px;align-items:flex-start;flex-direction:column;padding:18px 0}
+ footer a{margin-left:0}
+ dialog{padding:22px 16px}
+ dialog .kicker{justify-content:flex-start}
+ h2{font-size:38px}
+ .places span{padding:12px 8px;font-size:15px}
+ .places small{font-size:12px}
+ #message{font-size:15px}
+}
+@media(min-width:470px) and (max-width:760px){
+ .options{display:flex}
+ label{flex:auto}
+}
+@media(max-width:360px){
+ header{font-size:13px}
+ header img{width:84px}
+ label span{font-size:14px}
+}
+

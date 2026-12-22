@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex,nofollow">
+<title>Новогодний сертификат RAYON · Йошкар-Ола и Медведево</title>
+<link rel="icon" href="rayon.jpg">
+<link rel="stylesheet" href="poster.css">
+<link rel="stylesheet" href="../glass/liquid-glass.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="snow" viewBox="0 0 24 24">
+    <path id="axis" d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3"/>
+    <use href="#axis" transform="rotate(60 12 12)"/><use href="#axis" transform="rotate(120 12 12)"/>
+  </symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-8-8 8 8-8 8"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q-1 2-4 1C8 19 4 14 3 7Q2 4 4 3Z"/></symbol>
+</svg>
+<header>
+  <img src="rayon.jpg" alt="RAYON" width="126" height="32">
+  <span>Фитнес-клуб</span>
+  <a href="tel:+79648605630"><svg aria-hidden="true"><use href="#phone"/></svg>+7 (964) 860-56-30</a>
+</header>
+<main>
+  <div class="copy">
+    <p class="kicker"><svg aria-hidden="true"><use href="#snow"/></svg>Новогодний сертификат</p>
+    <h1>Дари <em>движение</em></h1>
+  </div>
+  <figure>
+    <img src="winter.png" alt="" id="art" width="1280" height="1280">
+    <div id="ticket" aria-hidden="true">
+      <div class="stamp"><b>RAYON</b><span>2027</span></div>
+      <span id="gift">Фитнес</span>
+      <div class="code"></div>
+    </div>
+  </figure>
+  <form id="picker">
+    <fieldset>
+      <legend>Что хочешь подарить?</legend>
+      <div class="options">
+        <label><input type="radio" name="service" value="Фитнес" checked><span>Фитнес</span></label>
+        <label><input type="radio" name="service" value="Массаж"><span>Массаж</span></label>
+        <label><input type="radio" name="service" value="SPA"><span>SPA</span></label>
+        <label><input type="radio" name="service" value="Косметология"><span>Косметология</span></label>
+      </div>
+    </fieldset>
+    <button class="primary" aria-haspopup="dialog">Выбрать клуб <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </form>
+</main>
+<footer>
+  <span><svg aria-hidden="true"><use href="#pin"/></svg>Йошкар-Ола, Прохорова, 44Б</span>
+  <span><svg aria-hidden="true"><use href="#pin"/></svg>Медведево, Логинова, 8</span>
+  <a href="https://rayonfitness.ru/podarochniy-sertifikat/" target="_blank" rel="noopener">Сайт клуба ↗</a>
+</footer>
+<dialog aria-labelledby="title">
+  <button id="close" aria-label="Закрыть"><svg aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  <p class="kicker"><svg aria-hidden="true"><use href="#snow"/></svg><span id="selected"></span></p>
+  <h2 id="title">Где забрать?</h2>
+  <fieldset class="places" aria-label="Клуб для получения сертификата">
+    <label><input type="radio" name="club" value="Йошкар-Ола, ул. Прохорова, 44Б" checked><span>Йошкар-Ола<small>ул. Прохорова, 44Б</small></span></label>
+    <label><input type="radio" name="club" value="Медведево, ул. Логинова, 8"><span>Медведево<small>ул. Логинова, 8</small></span></label>
+  </fieldset>
+  <p id="message" aria-live="polite"></p>
+  <p class="note">Отправь запрос администратору. Стоимость, оплату и получение согласуете в переписке.</p>
+  <a id="chat" class="primary" target="_blank" rel="noopener">Написать в WhatsApp <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  <a id="mail">Отправить по почте</a>
+</dialog>
+<script src="../glass/liquid-glass.js"></script>
+<script>
+const $ = selector => document.querySelector(selector);
+const dialog = $('dialog');
+const key = 'rayon-winter-2027';
+try {
+  const chosen = JSON.parse(localStorage.getItem(key));
+  if (chosen) document.querySelectorAll('input').forEach(el => {
+    if (chosen[el.name] === el.value) el.checked = true;
+  });
+} catch {}
+function update() {
+  const service = $('input[name=service]:checked').value;
+  const club = $('input[name=club]:checked').value;
+  $('#gift').textContent = service;
+  $('#selected').textContent = service;
+  const request = 'Здравствуйте! Хочу подарить сертификат RAYON. Направление — ' + service +
+    '. Удобно забрать в клубе по адресу ' + club + '. Какие есть варианты, сколько они стоят и как долго действует сертификат?';
+  $('#message').textContent = request;
+  $('#chat').href = 'https://wa.me/79648605630?text=' + encodeURIComponent(request);
+  $('#mail').href = 'mailto:rayon.yo@yandex.ru?subject=' + encodeURIComponent('Сертификат RAYON · ' + service) + '&body=' + encodeURIComponent(request);
+  try { localStorage.setItem(key, JSON.stringify({service, club})); } catch {}
+}
+document.addEventListener('change',update);
+function selectClub(e) {
+  e.preventDefault();
+  dialog.showModal();
+  $('input[name=club]:checked').focus();
+}
+$('#picker').onsubmit = selectClub;
+$('#picker button').onclick = selectClub;
+$('#close').onclick = () => dialog.close();
+dialog.onclick = e => {
+  if (e.target !== dialog || !e.detail) return; const r = dialog.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+};
+update();
+const glass = window.LiquidGlass?.apply($('#ticket'), {source:$('#art'),blur:2,distortion:7});
+</script>
+</body>
+</html>
+
